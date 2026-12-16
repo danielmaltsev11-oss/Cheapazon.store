@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cheap-a-zon: Spend Less. Get Paid More.</title>
+<meta name="claude:search" content="Cheap-a-zon is a realistic parody of Amazon with a wallet and mixed prices: some items cost negative money, some are super cheap, normal or very expensive. Browse and search products, add to cart, enter a delivery address at checkout, and list your own products for sale to slowly earn money. Yellow and black shopping site with red price tags.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1dc;--sf:#fff;--ink:#1b1b1b;--mut:#615d49;--red:#d9261b;--grn:#0b7a3b;--bar:#1b1b1b;--yel:#ffd400;--ln:#ddd4a6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15130b;--sf:#221f10;--ink:#f6f1d4;--mut:#b9b38f;--red:#ff5a4d;--grn:#4cd27e;--bar:#000;--ln:#3a3517;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15130b;--sf:#221f10;--ink:#f6f1d4;--mut:#b9b38f;--red:#ff5a4d;--grn:#4cd27e;--bar:#000;--ln:#3a3517;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.4}
+button,input,select{font:inherit;color:inherit}
+header{background:var(--bar);color:var(--yel);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.top,.bar{max-width:1150px;margin:0 auto;padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.logo{font-family:"Archivo Black",Impact,sans-serif;font-size:1.6rem;margin:0;white-space:nowrap}
+.logo small{display:block;font:600 .68rem "Work Sans",sans-serif;color:#fff;opacity:.8}
+.search{flex:1;min-width:160px}
+.search input{width:100%;padding:10px 12px;border:0;border-radius:6px;background:#fff;color:#1b1b1b}
+.pill{background:#2b2b2b;color:#fff;border-radius:20px;padding:8px 12px;font-weight:700;font-size:.9rem;white-space:nowrap}
+.pill b{color:var(--yel)}
+.hb{background:var(--yel);color:#1b1b1b;border:0;border-radius:6px;padding:9px 12px;font-weight:700;cursor:pointer}
+.bar{background:#2b2b2b;max-width:none;padding:6px 16px}
+.bar>div{max-width:1118px;margin:0 auto;width:100%;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chip{background:none;border:1px solid #777;color:#fff;border-radius:16px;padding:4px 12px;cursor:pointer;font-size:.85rem}
+.chip.on{background:var(--yel);color:#1b1b1b;border-color:var(--yel)}
+.bar select{margin-left:auto;padding:5px;border-radius:6px;background:#fff;color:#1b1b1b}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+main{max-width:1150px;margin:0 auto;padding:16px 16px 60px}
+.strip{background:var(--yel);color:#1b1b1b;border-radius:8px;padding:14px 18px;margin-bottom:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.strip h2{font-family:"Archivo Black",Impact,sans-serif;margin:0;font-size:1.5rem}
+.strip p{margin:0;font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:14px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:4px;position:relative}
+.pic{font-size:3.4rem;text-align:center;background:var(--bg);border-radius:6px;padding:12px 0}
+.card h3{font-size:.95rem;margin:4px 0 0;font-weight:600}
+.st{color:#e8a200;font-size:.85rem}.st span{color:var(--mut)}
+.pr{font-size:1.5rem;font-weight:700}
+.pr.neg{color:var(--red)}.pr s{font-size:.8rem;font-weight:400;color:var(--mut);margin-left:6px}
+.bd{position:absolute;top:8px;left:8px;font-size:.68rem;font-weight:700;border-radius:4px;padding:2px 6px;background:var(--red);color:#fff}
+.bd.g{background:var(--grn)}.bd.k{background:#1b1b1b}
+.sm{font-size:.8rem;color:var(--mut)}
+.add{margin-top:auto;background:var(--yel);color:#1b1b1b;border:1px solid #b89a00;border-radius:20px;padding:8px;font-weight:600;cursor:pointer}
+.add:disabled{opacity:.5;cursor:default}
+.panel{position:fixed;inset:0 0 0 auto;width:min(400px,100%);background:var(--sf);border-left:2px solid var(--ink);z-index:10;transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column;padding:16px;padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.panel.open{transform:none}
+.panel h2,.ov h2{font-family:"Archivo Black",Impact,sans-serif;margin:0 0 10px}
+.list{flex:1;overflow:auto}
+.row{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--ln);font-size:.9rem}
+.row .e{font-size:1.7rem}.row .n{flex:1}
+.q button{width:26px;height:26px;border-radius:50%;border:1px solid var(--ink);background:var(--bg);cursor:pointer;font-weight:700}
+.tot{display:flex;justify-content:space-between;font-size:1.3rem;font-weight:700;margin:10px 0}
+.go{background:var(--red);color:#fff;border:0;border-radius:6px;padding:12px;font-weight:700;cursor:pointer;width:100%}
+.go:disabled{opacity:.5}
+.lk{background:none;border:0;text-decoration:underline;cursor:pointer;padding:6px;color:var(--ink)}
+.ov{display:none;position:fixed;inset:0;z-index:20;background:var(--bg);overflow:auto;padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(40px + env(safe-area-inset-bottom,0px))}
+.ov.open{display:block}.in{max-width:560px;margin:0 auto}
+.box{background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:14px;margin-bottom:12px}
+.box h3{margin:0 0 8px;font-size:1rem}
+label.f{display:block;font-size:.85rem;font-weight:600;margin-bottom:8px}
+label.f input,label.f select{display:block;width:100%;margin-top:3px;padding:9px;border:1px solid var(--mut);border-radius:6px;background:var(--bg)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.err{color:var(--red);font-weight:600;min-height:1.2em;margin:4px 0}
+.ok{text-align:center}.ok .big{font-size:3.4rem}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,40px);background:#1b1b1b;color:#fff;border-radius:8px;padding:10px 16px;opacity:0;transition:.3s;z-index:30;pointer-events:none;max-width:92%}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.mini{font-size:.8rem;padding:4px 8px;margin-right:4px;border:1px solid var(--ink);border-radius:5px;background:var(--bg);cursor:pointer}
+footer{text-align:center;color:var(--mut);font-size:.8rem;padding:0 16px 30px}
+@media (prefers-reduced-motion:reduce){.panel,#toast{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1 class="logo">Cheap-a-zon<small>Spend less. Get paid more.</small></h1>
+    <div class="search"><input id="q" type="search" placeholder="Search Cheap-a-zon" aria-label="Search"></div>
+    <span class="pill">Wallet <b id="wal"></b></span>
+    <button class="hb" id="bShop">My Shop</button>
+    <button class="hb" id="bSell">+ Sell</button>
+    <button class="hb" id="bStk">Stocks</button>
+    <button class="hb" id="bUpg">Upgrades</button>
+    <button class="hb" id="bCart">Cart (<span id="cnt">0</span>)</button>
+  </div>
+  <div class="bar"><div id="chips"></div></div>
+</header>
+<main>
+  <div class="strip"><div><h2>100 products. Your listings compete with all of them.</h2><p>Some items pay you to take them. Some cost a fortune. Sell your own stuff to grow your wallet.</p></div></div>
+  <section class="grid" id="grid" aria-live="polite"></section>
+</main>
+<footer>Cheap-a-zon is a joke store. Nothing ships, no real money moves, and nothing you type leaves this page.</footer>
+
+<aside class="panel" id="cart" aria-label="Cart">
+  <h2>Your cart</h2><div class="list" id="cl"></div>
+  <div class="tot"><span>Total</span><span id="ct"></span></div>
+  <button class="go" id="toCo">Proceed to checkout</button><button class="lk" data-close="cart">Close</button>
+</aside>
+<aside class="panel" id="shop" aria-label="My shop">
+  <h2>My Shop</h2><p class="sm" id="shopSum"></p><div class="list" id="sl"></div>
+  <button class="go" id="toSell">+ List a new product</button><button class="lk" data-close="shop">Close</button>
+</aside>
+
+<aside class="panel" id="stk" aria-label="Stocks"><h2>Stock Market</h2><p class="sm">Buy shares in the competition. Own every share and you can buy the company out.</p><div class="list" id="stl"></div><button class="lk" data-close="stk">Close</button></aside>
+<aside class="panel" id="upg" aria-label="Upgrades"><h2>Shop Upgrades</h2><div class="list" id="upl"></div><button class="lk" data-close="upg">Close</button></aside>
+<div class="ov" id="co" role="dialog" aria-label="Checkout"><div class="in">
+  <div id="coF"><h2>Checkout</h2>
+  <div class="box"><h3>Order</h3><div id="coI"></div><div class="tot"><span>Order total</span><span id="coT"></span></div><div class="sm">Shipping: free with Cheap-Prime</div></div>
+  <form id="addr" class="box" novalidate><h3>Delivery address</h3>
+    <label class="f">Full name<input id="aN" autocomplete="name" required></label>
+    <label class="f">Street address<input id="aS" autocomplete="street-address" required></label>
+    <div class="two"><label class="f">City<input id="aC" autocomplete="address-level2" required></label>
+    <label class="f">State<input id="aT" autocomplete="address-level1" maxlength="2" placeholder="MD" required></label></div>
+    <label class="f">ZIP code<input id="aZ" autocomplete="postal-code" inputmode="numeric" maxlength="5" required></label>
+    <div class="sm" id="payNote"></div><div class="err" id="err" role="alert"></div>
+    <button class="go" id="pay" type="submit">Place order</button>
+  </form>
+  <button class="lk" id="coBack">Back to cart</button></div>
+  <div class="ok" id="coD" style="display:none"><div class="big">✅</div><h2>Order placed</h2>
+    <p><b id="dMsg"></b></p><p id="dSub"></p><p class="sm" id="dNo"></p><button class="go" id="again">Keep shopping</button></div>
+</div></div>
+
+<div class="ov" id="sell" role="dialog" aria-label="Sell a product"><div class="in"><h2>List a product</h2>
+  <form class="box" id="sf" novalidate>
+    <label class="f">Product name<input id="sN" maxlength="40" required></label>
+    <div class="two"><label class="f">Icon<select id="sE"></select></label>
+    <label class="f">Price ($, can be negative)<input id="sP" type="number" step="0.01" value="9.99" required></label></div>
+    <label class="f">Category<select id="sG"><option>Fun</option><option>Tech</option><option>Home</option><option>Fashion</option><option>Misc</option></select></label>
+    <label class="f">Units to stock<input id="sK" type="number" min="1" max="200" value="10"></label>
+    <p class="sm" id="sC"></p><div class="err" id="sErr" role="alert"></div>
+    <button class="go" type="submit">List it</button>
+  </form><button class="lk" id="sBack">Cancel</button>
+  <p class="sm">You pay for inventory up front (about 40% of price per unit, plus $0.50) and a $1 listing fee. Cheap-a-zon keeps 10% of each sale. Cheaper products sell faster. Negative prices mean you pay the buyer, so they sell fast and lose you money.</p>
+</div></div>
+<div id="toast" role="status"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const money=n=>(n<0?"-":"")+"$"+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const P=[
+["💣","Cartoon Bomb (round, with fuse)",-1,19.99,"Fun",4.4,1337],
+["💣","Mega Cartoon Bomb 3-Pack",-3,49.99,"Fun",4.6,804],
+["❓","a vik",-1,1,"Misc",5,1],
+["🧦","Mystery Sock Bundle",-2.5,12,"Fashion",3.8,412],
+["🪑","Broken Folding Chair (pickup only)",-12,39,"Home",2.1,96],
+["📼","Unlabeled VHS Tape",-6,15,"Misc",3.2,58],
+["🔌","USB Cable, 3 ft",0.99,9.99,"Tech",4.2,15230],
+["🍬","Gummy Candy, Family Bag",1.49,4.99,"Misc",4.5,2210],
+["🧽","Sponges, 6-Pack",2.99,7.49,"Home",4.6,9120],
+["🔑","Novelty Keychain",3.5,8,"Fashion",4,640],
+["📎","Paper Clips, 500 ct",0.79,3.5,"Misc",4.7,3302],
+["🎧","Wireless Headphones",59.99,99.99,"Tech",4.4,8841],
+["☕","Drip Coffee Maker",74,89,"Home",4.5,5522],
+["👟","Running Shoes",89,129,"Fashion",4.3,7745],
+["📚","Classic Novels, 10 Book Set",34.5,60,"Misc",4.8,1405],
+["🎮","Game Controller",49.99,69.99,"Fun",4.6,12031],
+["🧸","Giant Teddy Bear",29.99,45,"Fun",4.8,2976],
+["🪴","Houseplant Bundle",42,55,"Home",4.5,840],
+["💻","Laptop, 16 inch",1899,2199,"Tech",4.6,4120],
+["🛋️","Three-Seat Sofa",1249,1599,"Home",4.4,511],
+["🚲","Mountain Bike",2450,2900,"Fun",4.7,1620],
+["🔭","Research Telescope",799,999,"Tech",4.6,377],
+["⌚","Luxury Smartwatch",1199,1399,"Tech",4.4,3533],
+["🎸","Electric Guitar",1599,1799,"Fun",4.7,1291],
+["🚚","Used Pickup Truck",18500,21000,"Misc",4.1,64]
+];
+(()=>{let s=7;const R=()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const B=["Zorb","Nimbus","Quokka"],N=[["Tech","🎧","Headphones",60],["Tech","📱","Phone Case",12],["Tech","⌨️","Keyboard",45],["Tech","🖱️","Mouse",25],["Tech","📷","Camera",420],["Tech","🔋","Power Bank",30],["Home","🕯️","Candle Set",18],["Home","🛏️","Bed Sheets",55],["Home","🍳","Frying Pan",35],["Home","💡","Desk Lamp",28],["Home","🧹","Vacuum",240],["Fun","🎲","Board Game",32],["Fun","🪁","Kite",14],["Fun","🧩","Puzzle",20],["Fun","🏀","Basketball",26],["Fun","🎻","Violin",350],["Fashion","🧢","Cap",16],["Fashion","🧥","Winter Coat",120],["Fashion","👜","Handbag",85],["Fashion","🕶️","Sunglasses",40],["Fashion","💍","Ring",900],["Misc","🧴","Hand Soap",5],["Misc","🎒","Backpack",48],["Misc","🪙","Coin Collection",150],["Misc","🧰","Toolbox",65]];
+for(let k=0;k<75;k++){const n=N[k%25],b=B[Math.floor(k/25)],r=R();let p;
+if(r<.12)p=-Math.round((1+R()*9)*2)/2;else if(r<.3)p=Math.round((0.5+R()*4)*100)/100;else p=Math.round(n[3]*(0.7+R()*0.8)*100)/100;
+const w=p>0?Math.round(p*(1.1+R()*.4)*100)/100:Math.round((10+R()*30)*100)/100;
+P.push([n[1],b+" "+n[2],p,w,n[0],Math.round((3+R()*2)*10)/10,Math.floor(20+R()*9000),b+" Co."])}})();
+const EM=["📦","🎧","👕","🧸","🍪","📱","🪴","🎨","🧢","🔧","🎲","🕯️"];
+const CATS=["All","Negative","Fun","Tech","Home","Fashion","Misc","Yours"];
+let S={wallet:100,listings:[],uid:1},cart={},cat="All",orders=0;
+try{const j=JSON.parse(localStorage.getItem("caz")||"null");if(j&&typeof j.wallet==="number")S=j}catch(e){}
+S.clones=S.clones||[];S.hold=S.hold||{};S.own=S.own||{};S.up=Object.assign({mk:0,sup:0,law:0,auto:0},S.up||{});S.px=Object.assign({ZORB:20,NMBS:25,QUOK:18,GLRB:60},S.px||{});
+const save=()=>{try{localStorage.setItem("caz",JSON.stringify(S))}catch(e){}};
+const unit=p=>(Math.max(0,p)*0.4+0.5)*(1-0.15*S.up.sup);
+const items=()=>P.map((p,i)=>({id:"s"+i,e:p[0],n:p[1],p:p[2],w:p[3],c:p[4],r:p[5],rv:p[6],s:p[7]||"Cheap-a-zon"})).concat(S.listings.map(l=>({id:"u"+l.id,e:l.e,n:l.n,p:l.p,w:0,c:"Yours",r:5,rv:l.sold,mine:1,stock:l.stock,g:l.g||"Misc",s:"You"}))).concat(S.clones.map(c=>({id:"c"+c.id,e:c.e,n:"GLORBUS "+c.n,p:c.p,w:+(Math.abs(c.p)*1.6+5).toFixed(2),c:c.g,r:3.4,rv:c.rv,s:"GLORBUS",evil:1})));
+const find=id=>items().find(x=>x.id===id);
+const total=()=>Object.keys(cart).reduce((t,k)=>t+find(k).p*cart[k],0);
+const cnt=()=>Object.keys(cart).reduce((t,k)=>t+cart[k],0);
+let tt;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2600)}
+function hdr(){$("wal").textContent=money(S.wallet);$("cnt").textContent=cnt()}
+
+function grid(){
+  const q=$("q").value.trim().toLowerCase();let L=items().filter(i=>(cat==="All"||(cat==="Negative"?i.p<0:i.c===cat))&&(!q||i.n.toLowerCase().includes(q)));
+  const so=$("so").value;if(so==="lo")L.sort((a,b)=>a.p-b.p);if(so==="hi")L.sort((a,b)=>b.p-a.p);
+  $("grid").innerHTML=L.length?L.map(i=>{
+    const b=i.evil?'<span class="bd" style="background:#7a0b8a">GLORBUS CLONE</span>':i.p<0?'<span class="bd">WE PAY YOU</span>':i.p<5?'<span class="bd g">SUPER CHEAP</span>':i.p>=1000?'<span class="bd k">PREMIUM</span>':"";
+    const full=Math.round(i.r);
+    return `<article class="card">${b}<div class="pic" aria-hidden="true">${i.e}</div><h3>${esc(i.n)}</h3>
+    <div class="st">${"★".repeat(full)}<span>${"★".repeat(5-full)} ${i.rv.toLocaleString()}</span></div>
+    <div class="pr ${i.p<0?"neg":""}">${money(i.p)}${i.w>i.p?`<s>${money(i.w)}</s>`:""}</div>
+    <div class="sm">${i.mine?`Your listing · ${i.stock} left`:"Sold by "+i.s+" · Prime delivery by Monday"}</div>
+    <button class="add" data-id="${i.id}" ${i.mine?"disabled":""}>${i.mine?"Your listing":"Add to cart"}</button></article>`}).join(""):'<p class="sm">No results.</p>';
+}
+function cartUI(){
+  hdr();$("cl").innerHTML=Object.keys(cart).map(k=>{const i=find(k);return `<div class="row"><span class="e">${i.e}</span><span class="n">${esc(i.n)}<br><b>${money(i.p)}</b></span><span class="q"><button data-d="-1" data-id="${k}" aria-label="Remove one">-</button> ${cart[k]} <button data-d="1" data-id="${k}" aria-label="Add one">+</button></span></div>`}).join("")||'<p class="sm">Your cart is empty.</p>';
+  $("ct").textContent=money(total());$("toCo").disabled=!cnt();
+}
+function shopUI(){
+  const L=S.listings,e=L.reduce((t,l)=>t+l.earned,0);
+  $("shopSum").textContent=L.length?`Net earnings so far: ${money(e)}. New sales appear here as shoppers find your products.`:"You have no listings yet. List something and shoppers will find it.";
+  $("sl").innerHTML=L.map(l=>`<div class="row"><span class="e">${l.e}</span><span class="n">${esc(l.n)} · ${money(l.p)}<br><span class="sm">${l.stock} left · ${l.sold} sold · earned ${money(l.earned)} · ${comp(l.p,l.g||"Misc")} cheaper rivals</span><br>
+  <button class="mini" data-re="${l.id}">Restock +10 (${money(unit(l.p)*10)})</button><button class="mini" data-rm="${l.id}">Remove</button>${S.clones.filter(c=>c.lid===l.id).map(c=>`<button class="mini" data-sue="${c.id}">Sue GLORBUS clone ($75)</button>`).join("")}</span></div>`).join("");
+}
+const all=()=>{hdr();grid();stkUI();upgUI();cartUI();shopUI();save()};
+const open=id=>$(id).classList.add("open"),shut=id=>$(id).classList.remove("open");
+
+$("chips").innerHTML=CATS.map(c=>`<button class="chip ${c==="All"?"on":""}" data-c="${c}">${c}</button>`).join("")+'<select id="so" aria-label="Sort"><option value="f">Featured</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select>';
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c===b));grid()});
+$("chips").addEventListener("change",grid);$("q").addEventListener("input",grid);
+$("grid").addEventListener("click",e=>{const b=e.target.closest(".add");if(!b)return;cart[b.dataset.id]=(cart[b.dataset.id]||0)+1;cartUI();toast("Added to cart")});
+$("cl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.id;cart[k]=(cart[k]||0)+ +b.dataset.d;if(cart[k]<=0)delete cart[k];cartUI()});
+const PN=["cart","shop","stk","upg"],pan=id=>{PN.forEach(x=>shut(x));all();open(id)};
+$("bCart").onclick=()=>pan("cart");$("bShop").onclick=()=>pan("shop");$("bStk").onclick=()=>pan("stk");$("bUpg").onclick=()=>pan("upg");
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>shut(b.dataset.close));
+
+/* checkout */
+function nextMonday(){const d=new Date();d.setDate(d.getDate()+((8-d.getDay())%7||7));return d.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})}
+$("toCo").onclick=()=>{const t=total();
+  $("coI").innerHTML=Object.keys(cart).map(k=>{const i=find(k);return `<div class="row"><span class="e">${i.e}</span><span class="n">${esc(i.n)} x ${cart[k]}</span><b>${money(i.p*cart[k])}</b></div>`}).join("");
+  $("coT").textContent=money(t);$("payNote").textContent=t>0?`Paid from your Cheap-a-zon Wallet (${money(S.wallet)}).`:`We will deposit ${money(-t)} into your Cheap-a-zon Wallet.`;
+  $("pay").textContent=t>0?"Place order and pay "+money(t):"Place order and get paid "+money(-t);
+  $("err").textContent="";$("coF").style.display="";$("coD").style.display="none";shut("cart");open("co");scrollTo(0,0)};
+$("coBack").onclick=()=>{shut("co");open("cart")};
+$("addr").onsubmit=e=>{e.preventDefault();
+  const v=id=>$(id).value.trim(),t=total();
+  if(!v("aN")||!v("aS")||!v("aC")) return $("err").textContent="Please fill in your name, street address and city.";
+  if(!/^[A-Za-z]{2}$/.test(v("aT"))) return $("err").textContent="Enter a 2-letter state, like MD.";
+  if(!/^\d{5}$/.test(v("aZ"))) return $("err").textContent="ZIP code must be 5 digits.";
+  if(t>S.wallet) return $("err").textContent=`Not enough in your wallet (${money(S.wallet)}). Add a negative-price item or sell something first.`;
+  $("err").textContent="";$("pay").disabled=true;$("pay").textContent="Processing payment...";
+  setTimeout(()=>{S.wallet-=t;orders++;cart={};all();$("pay").disabled=false;
+    $("dMsg").textContent=`Delivering to ${v("aS")}, ${v("aC")}, ${v("aT").toUpperCase()} ${v("aZ")} by ${nextMonday()}.`;
+    $("dSub").textContent=t>0?`You paid ${money(t)}.`:`Your order total was ${money(t)}, so we paid you ${money(-t)}.`;
+    $("dNo").textContent="Order #CZ-"+Math.floor(100000+Math.random()*900000)+" · Wallet balance "+money(S.wallet);
+    $("coF").style.display="none";$("coD").style.display="block"},1000)};
+$("again").onclick=()=>shut("co");
+
+/* selling */
+$("sE").innerHTML=EM.map(e=>`<option>${e}</option>`).join("");
+const CO={ZORB:{n:"Zorb Co.",base:20,div:6},NMBS:{n:"Nimbus Co.",base:25,div:6},QUOK:{n:"Quokka Co.",base:18,div:6},GLRB:{n:"GLORBUS (evil corp)",base:60,div:14}};
+const SH=200,symOf=b=>({"Zorb Co.":"ZORB","Nimbus Co.":"NMBS","Quokka Co.":"QUOK"})[b];
+const comp=(p,g)=>P.filter(x=>x[4]===g&&x[2]<=p&&!S.own[symOf(x[7])]).length;
+const UP=[["mk","Marketing Team","+25% sales per level",[100,250,600]],["sup","Bulk Supplier","-15% inventory cost per level",[80,200,500]],["law","Legal Department","Weakens GLORBUS clones and wins more lawsuits",[300,800]],["auto","Auto-Restock","Restocks 10 units automatically when you sell out",[400]]];
+function clone(l){if(S.own.GLRB||!S.listings.includes(l))return;S.clones.push({id:S.uid++,lid:l.id,e:l.e,n:l.n,p:l.p>0?Math.round(l.p*90)/100:l.p-1,rv:0,g:l.g||"Misc"});S.px.GLRB=+(S.px.GLRB*1.05).toFixed(2);all();toast("GLORBUS cloned your "+l.n+" and is undercutting you!")}
+function sue(id){if(75>S.wallet)return toast("A lawsuit costs $75.");S.wallet-=75;if(Math.random()<0.35+0.15*S.up.law){S.clones=S.clones.filter(c=>c.id!==id);S.px.GLRB=Math.max(2,+(S.px.GLRB*0.92).toFixed(2));toast("You won! The GLORBUS clone is gone.")}else toast("Lawsuit lost. GLORBUS lawyers are ruthless.");all()}
+function stkUI(){$("stl").innerHTML=Object.keys(CO).map(k=>{const c=CO[k],h=S.hold[k]||0,o=S.own[k],px=S.px[k],cost=Math.round((SH-h)*px*1.25*100)/100;
+return `<div class="box"><h3>${c.n} (${k})${o?" · YOU OWN IT":""}</h3><div>${money(px)} per share · you hold ${h} of ${SH}</div><div class="sm">${o?"Pays you "+money(c.div)+" every few seconds."+(k==="GLRB"?" It no longer clones your products.":" Its products no longer compete with you."):"Price moves constantly. Buy low, sell high."}</div>`+(o?"":`<button class="mini" data-b="${k}" data-n="1">Buy 1</button><button class="mini" data-b="${k}" data-n="10">Buy 10</button><button class="mini" data-s="${k}">Sell all</button><button class="mini" data-o="${k}">Buy out (${money(cost)})</button>`)+"</div>"}).join("")}
+$("stl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.b){const n=Math.min(+d.n,SH-(S.hold[d.b]||0)),c=n*S.px[d.b];if(!n)return;if(c>S.wallet)return toast("Not enough in your wallet.");S.wallet-=c;S.hold[d.b]=(S.hold[d.b]||0)+n}
+ if(d.s){S.wallet+=(S.hold[d.s]||0)*S.px[d.s];S.hold[d.s]=0}
+ if(d.o){const k=d.o,c=Math.round((SH-(S.hold[k]||0))*S.px[k]*1.25*100)/100;if(c>S.wallet)return toast("Buyout costs "+money(c)+". Save up!");S.wallet-=c;S.hold[k]=SH;S.own[k]=1;if(k==="GLRB"){S.clones=[];toast("You bought GLORBUS. No more clones!")}else toast("You bought "+CO[k].n+"!")}
+ all()});
+function upgUI(){$("upl").innerHTML=UP.map(u=>{const lv=S.up[u[0]],mx=u[3].length;return `<div class="box"><h3>${u[1]} · Lv ${lv}/${mx}</h3><div class="sm">${u[2]}</div>${lv<mx?`<button class="mini" data-u="${u[0]}">Upgrade (${money(u[3][lv])})</button>`:"<b>MAXED</b>"}</div>`}).join("")}
+$("upl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const u=UP.find(x=>x[0]===b.dataset.u),c=u[3][S.up[u[0]]];if(c>S.wallet)return toast("Not enough in your wallet.");S.wallet-=c;S.up[u[0]]++;all();toast(u[1]+" upgraded!")});
+function stocks(){Object.keys(CO).forEach(k=>{const c=CO[k];S.px[k]=Math.max(2,+(S.px[k]*(1+(Math.random()-.5)*.08+(c.base-S.px[k])/c.base*.03)).toFixed(2));if(S.own[k])S.wallet+=c.div});hdr();if($("stk").classList.contains("open"))stkUI();save()}
+const prev=()=>{const p=parseFloat($("sP").value)||0,k=Math.max(1,parseInt($("sK").value)||1);$("sC").textContent=`Upfront cost: ${money(unit(p)*k+1)} (inventory + $1 fee). Your wallet: ${money(S.wallet)}. ${comp(p,$("sG").value)} store products in this category are priced at or below yours and compete for shoppers.`};
+["sP","sK","sG"].forEach(i=>$(i).addEventListener("input",prev));
+$("toSell").onclick=$("bSell").onclick=()=>{shut("shop");shut("cart");$("sErr").textContent="";prev();open("sell")};
+$("sBack").onclick=()=>shut("sell");
+$("sf").onsubmit=e=>{e.preventDefault();
+  const n=$("sN").value.trim(),p=Math.round(parseFloat($("sP").value)*100)/100,k=Math.min(200,Math.max(1,parseInt($("sK").value)||1));
+  if(!n) return $("sErr").textContent="Give your product a name.";
+  if(isNaN(p)||p<-1000||p>100000) return $("sErr").textContent="Enter a price between -$1,000 and $100,000.";
+  const cost=unit(p)*k+1;if(cost>S.wallet) return $("sErr").textContent=`That costs ${money(cost)} to stock. You only have ${money(S.wallet)}.`;
+  S.wallet-=cost;S.listings.push({id:S.uid++,e:$("sE").value,n,p,stock:k,sold:0,earned:-cost,g:$("sG").value});
+  $("sN").value="";shut("sell");all();toast("Listed! Shoppers will find it soon.");const nl=S.listings[S.listings.length-1];setTimeout(()=>clone(nl),7000);
+  if(p<0)setTimeout(()=>toast("Heads up: negative prices mean you pay each buyer."),2800)};
+$("sl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.sue)return sue(+b.dataset.sue);
+  if(b.dataset.rm){S.clones=S.clones.filter(c=>c.lid!=b.dataset.rm);S.listings=S.listings.filter(l=>l.id!=b.dataset.rm);all()}
+  if(b.dataset.re){const l=S.listings.find(x=>x.id==b.dataset.re),c=unit(l.p)*10;if(c>S.wallet)return toast("Not enough in your wallet to restock.");S.wallet-=c;l.earned-=c;l.stock+=10;all()}});
+
+/* shoppers find your products */
+const pr=p=>p<0?0.5:Math.min(0.5,Math.max(0.03,0.6/(1+p/15)));
+setInterval(()=>{let ch=0;S.listings.forEach(l=>{if(!l.stock&&S.up.auto){const rc=unit(l.p)*10;if(rc<=S.wallet){S.wallet-=rc;l.earned-=rc;l.stock=10;ch++}}
+  if(l.stock>0&&Math.random()<pr(l.p)*(1+0.25*S.up.mk)/(1+comp(l.p,l.g||"Misc")/6)/(1+S.clones.filter(c=>c.lid===l.id).length*1.5/(1+S.up.law))){const r=l.p<0?l.p:l.p*0.9;l.stock--;l.sold++;l.earned+=r;S.wallet+=r;ch++;
+  toast(r>=0?`Sold 1 ${l.n} for ${money(r)} after fees`:`Sold 1 ${l.n}. You paid the buyer ${money(-r)}.`)}});
+  if(ch){hdr();grid();shopUI();save()}S.clones.forEach(c=>{if(Math.random()<.5)c.rv++});stocks();},3500);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){["co","sell"].forEach(shut);["cart","shop"].forEach(shut)}});
+all();
+</script>
+</body>
+</html>
