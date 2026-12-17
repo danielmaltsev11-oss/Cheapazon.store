@@ -71,6 +71,47 @@ label.f input,label.f select{display:block;width:100%;margin-top:3px;padding:9px
 .mini{font-size:.8rem;padding:4px 8px;margin-right:4px;border:1px solid var(--ink);border-radius:5px;background:var(--bg);cursor:pointer}
 footer{text-align:center;color:var(--mut);font-size:.8rem;padding:0 16px 30px}
 @media (prefers-reduced-motion:reduce){.panel,#toast{transition:none}}
+/* amazon look */
+:root{--bg:#eaeded;--bar:#131921;--ln:#d5d9d9}
+header{background:#131921}.bar{background:#232f3e}.logo{color:#fff}.logo small{color:#febd69}
+.hb{background:#febd69;color:#0f1111}.search input{border-radius:4px}
+.strip{background:linear-gradient(#232f3e,#37475a);color:#fff}
+.card{border-radius:4px;border-color:#d5d9d9}.card h3{font-weight:500}.add{background:#ffd814;border-color:#fcd200;color:#0f1111}
+.pr{color:#0f1111}.pr.neg{color:#b12704}.bd{background:#cc0c39}
+#stk{width:min(900px,100%)}#itm .in,#cp .in{max-width:900px}
+/* v7 graphics */
+body{background:radial-gradient(1000px 500px at 8% -10%,#3a63a033,transparent),radial-gradient(900px 500px at 100% 0,#febd6933,transparent),#e8ecf1;background-attachment:fixed}
+header{background:linear-gradient(90deg,#0a1020,#18284a);box-shadow:0 6px 28px #0007}
+.logo{font-size:1.95rem;letter-spacing:-1.2px;background:linear-gradient(90deg,#fff,#febd69);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hb{background:linear-gradient(#ffd27a,#febd69);border-radius:999px;box-shadow:0 2px 0 #c98f2d,0 6px 14px #0004;transition:transform .15s,box-shadow .15s;font-weight:700}
+.hb:hover{transform:translateY(-2px);box-shadow:0 4px 0 #c98f2d,0 10px 18px #0005}
+.pill{background:linear-gradient(#2b3a5c,#1b2744);border:1px solid #ffffff22}
+.search input{border-radius:999px;padding-left:16px;box-shadow:inset 0 2px 6px #0003}
+.strip{background:linear-gradient(120deg,#16284a,#3a5a96 60%,#febd69);border-radius:16px;box-shadow:0 10px 30px #0003}
+.strip h2{text-shadow:0 2px 12px #0006}
+.card{background:var(--sf);border:0;border-radius:16px;box-shadow:0 1px 3px #0002,0 12px 28px #0000001a;transition:transform .2s,box-shadow .2s;overflow:hidden}
+.card:hover{transform:translateY(-6px) scale(1.01);box-shadow:0 4px 10px #0003,0 24px 40px #0002}
+.pic{background:radial-gradient(circle at 30% 20%,#fff,#cfd9e6);border-radius:12px;box-shadow:inset 0 -10px 24px #0002;text-shadow:0 8px 12px #0003;transition:transform .3s}
+.card:hover .pic{transform:scale(1.06) rotate(-2deg)}
+.pr{font-size:1.65rem;letter-spacing:-.5px}
+.add{border-radius:999px;background:linear-gradient(#ffe46b,#ffc21a);box-shadow:0 2px 0 #c99700,0 5px 10px #0002;transition:transform .1s}
+.add:active{transform:translateY(2px);box-shadow:none}
+.bd{border-radius:999px;box-shadow:0 2px 6px #0004}
+.panel,.ov{backdrop-filter:blur(10px)}
+.ov{background:radial-gradient(900px 400px at 10% 0,#3a63a022,transparent),var(--bg)}
+.box{border:0;border-radius:14px;box-shadow:0 1px 3px #0002,0 8px 20px #00000012;background:var(--sf)}
+.mini{border-radius:999px;border:1px solid #0003;background:linear-gradient(#fff,#eef1f5);padding:5px 11px;transition:transform .1s,background .15s}
+.mini:hover{background:#ffe9a8;transform:translateY(-1px)}
+.go{border-radius:12px;background:linear-gradient(#ee3d2f,#c21d12);box-shadow:0 3px 0 #86120b,0 8px 16px #0003;font-weight:700;letter-spacing:.3px}
+.chip{border-radius:999px;transition:background .15s}
+.panel h2,.ov h2,.in h2{letter-spacing:-.5px}
+#toast{border-radius:14px;box-shadow:0 10px 30px #0006;background:linear-gradient(#1b2744,#0a1020)}
+#msvg{box-shadow:0 12px 40px #0005;border:1px solid #ffffff22}
+@media (prefers-color-scheme:dark){body{background:radial-gradient(1000px 500px at 8% -10%,#2a468033,transparent),#0d1118}.mini{background:linear-gradient(#2a3140,#1c2230);border-color:#ffffff33}}
+.hb[hidden]{display:none}
+#stl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}#stl>.box{margin:0}#stl>.box:nth-child(-n+2){grid-column:1/-1}
+#msvg path{transition:filter .15s}#msvg path:hover{filter:brightness(1.25)}
+#mapw{overflow:visible}@media(max-width:800px){#mapw>div{grid-template-columns:1fr!important}}
 </style>
 </head>
 <body>
@@ -80,11 +121,12 @@ footer{text-align:center;color:var(--mut);font-size:.8rem;padding:0 16px 30px}
     <div class="search"><input id="q" type="search" placeholder="Search Cheap-a-zon" aria-label="Search"></div>
     <span class="pill">Wallet <b id="wal"></b></span>
     <button class="hb" id="bShop">My Shop</button>
-    <button class="hb" id="bSell">+ Sell</button>
+    <button class="hb" id="bSell" hidden>+ Sell</button>
     <button class="hb" id="bStk">Stocks</button>
-    <button class="hb" id="bUpg">Upgrades</button>
+    <button class="hb" id="bUpg" hidden>Upgrades</button>
     <button class="hb" id="bMap">World Map</button>
-    <button class="hb" id="bGr">Graphs</button>
+    <button class="hb" id="bNews">News</button>
+    <button class="hb" id="bGr" hidden>Graphs</button>
     <button class="hb" id="bCart">Cart (<span id="cnt">0</span>)</button>
   </div>
   <div class="bar"><div id="chips"></div></div>
@@ -132,7 +174,7 @@ footer{text-align:center;color:var(--mut);font-size:.8rem;padding:0 16px 30px}
     <label class="f">Product name<input id="sN" maxlength="40" required></label>
     <div class="two"><label class="f">Icon<select id="sE"></select></label>
     <label class="f">Price ($, can be negative)<input id="sP" type="number" step="0.01" value="9.99" required></label></div>
-    <label class="f">Category<select id="sG"><option>Fun</option><option>Tech</option><option>Home</option><option>Fashion</option><option>Misc</option></select></label>
+    <label class="f">Category<select id="sG"><option>Fun</option><option>Tech</option><option>Home</option><option>Fashion</option><option>Food</option><option>Sports</option><option>Books</option><option>Beauty</option><option>Auto</option><option>Garden</option><option>Misc</option></select></label>
     <label class="f">Units to stock<input id="sK" type="number" min="1" max="200" value="10"></label>
     <p class="sm" id="sC"></p><div class="err" id="sErr" role="alert"></div>
     <button class="go" type="submit">List it</button>
@@ -179,13 +221,13 @@ if(r<.12)p=-Math.round((1+R()*9)*2)/2;else if(r<.3)p=Math.round((0.5+R()*4)*100)
 const w=p>0?Math.round(p*(1.1+R()*.4)*100)/100:Math.round((10+R()*30)*100)/100;
 P.push([n[1],b+" "+n[2],p,w,n[0],Math.round((3+R()*2)*10)/10,Math.floor(20+R()*9000),b+" Co."])}})();
 const EM=["📦","🎧","👕","🧸","🍪","📱","🪴","🎨","🧢","🔧","🎲","🕯️"];
-const CATS=["All","Negative","Fun","Tech","Home","Fashion","Misc","Yours"];
-let S={wallet:100,listings:[],uid:1},cart={},cat="All",orders=0;
+const CATS=["All","Negative","Fun","Tech","Home","Fashion","Food","Sports","Books","Beauty","Auto","Garden","Misc","Yours"];
+let S={wallet:10000,listings:[],uid:1},cart={},cat="All",orders=0;
 try{const j=JSON.parse(localStorage.getItem("caz")||"null");if(j&&typeof j.wallet==="number")S=j}catch(e){}
 S.clones=S.clones||[];S.hold=S.hold||{};S.own=S.own||{};S.up=Object.assign({mk:0,sup:0,law:0,auto:0},S.up||{});S.px=Object.assign({ZORB:20,NMBS:25,QUOK:18,GLRB:60},S.px||{});
 const save=()=>{try{localStorage.setItem("caz",JSON.stringify(S))}catch(e){}};
-const unit=p=>(Math.max(0,p)*0.4+0.5)*(1-0.15*S.up.sup);
-const items=()=>P.map((p,i)=>({id:"s"+i,e:p[0],n:p[1],p:p[2],w:p[3],c:p[4],r:p[5],rv:p[6],s:p[7]||"Cheap-a-zon",co:p[8]||symOf(p[7])})).concat(S.listings.map(l=>({id:"u"+l.id,e:l.e,n:l.n,p:l.p,w:0,c:"Yours",r:5,rv:l.sold,mine:1,stock:l.stock,g:l.g||"Misc",s:"You"}))).concat(S.clones.map(c=>({id:"c"+c.id,e:c.e,n:(c.co?CO[c.co].n.split(" ")[0]:"GLORBUS")+" "+c.n,p:c.p,w:+(Math.abs(c.p)*1.6+5).toFixed(2),c:c.g,r:c.r||3.4,rv:c.rv,s:c.co?CO[c.co].n:"GLORBUS",evil:1,co:c.co})));
+const unit=p=>(Math.max(0,p)*0.4+0.5)*(1-0.15*S.up.sup)*(buf("cheap")?.75:1);
+const items=()=>P.map((p,i)=>({id:"s"+i,e:p[0],n:p[1],p:scar(p[2],p[8]||symOf(p[7])),w:p[3],c:p[4],r:p[5],rv:p[6],s:S.own[p[8]||symOf(p[7])]?"You":p[7]||"Cheap-a-zon",co:p[8]||symOf(p[7])})).concat(S.listings.map(l=>({id:"u"+l.id,e:l.e,n:l.n,p:scarL(l),w:0,c:"Yours",r:5,rv:l.sold,mine:1,stock:l.stock,g:l.g||"Misc",s:"You"}))).concat(S.clones.map(c=>({id:"c"+c.id,e:c.e,n:(c.co?CO[c.co].n.split(" ")[0]:"GLORBUS")+" "+c.n,p:c.p,w:+(Math.abs(c.p)*1.6+5).toFixed(2),c:c.g,r:c.r||3.4,rv:c.rv,s:c.co?CO[c.co].n:"GLORBUS",evil:1,co:c.co})));
 const find=id=>items().find(x=>x.id===id);
 const total=()=>Object.keys(cart).reduce((t,k)=>t+find(k).p*cart[k],0);
 const cnt=()=>Object.keys(cart).reduce((t,k)=>t+cart[k],0);
@@ -212,9 +254,9 @@ function shopUI(){
   const L=S.listings,e=L.reduce((t,l)=>t+l.earned,0);
   $("shopSum").textContent=L.length?`Net earnings so far: ${money(e)}. New sales appear here as shoppers find your products.`:"You have no listings yet. List something and shoppers will find it.";
   $("sl").innerHTML=L.map(l=>`<div class="row"><span class="e">${l.e}</span><span class="n">${esc(l.n)} · ${money(l.p)}<br><span class="sm">${l.stock} left · ${l.sold} sold · earned ${money(l.earned)} · ${comp(l.p,l.g||"Misc")} cheaper rivals · ★${(l.r||5).toFixed(1)}</span><br>
-  <button class="mini" data-re="${l.id}">Restock +10 (${money(unit(l.p)*10)})</button><button class="mini" data-fx="${l.id}">Buy reviews ($40)</button><button class="mini" data-rm="${l.id}">Remove</button>${S.clones.filter(c=>c.lid===l.id).map(c=>`<button class="mini" data-sue="${c.id}">Sue GLORBUS clone ($75)</button>`).join("")}</span></div>`).join("");
+  <button class="mini" data-re="${l.id}">Restock +10 (${money(unit(l.p)*10)})</button><button class="mini" data-fx="${l.id}">Buy reviews ($40)</button><button class="mini" data-rm="${l.id}">Remove</button>${S.clones.filter(c=>c.lid===l.id).map(c=>`<button class="mini" data-sue="${c.id}">Sue the copycat (${money(sueCost(c))})</button>`).join("")}</span></div>`).join("");
 }
-const all=()=>{hdr();grid();stkUI();upgUI();mapUI();grUI();cartUI();shopUI();save()};
+const all=()=>{hdr();grid();stkUI();upgUI();mapUI();grUI();msUI();newsUI();cartUI();shopUI();save()};
 const open=id=>$(id).classList.add("open"),shut=id=>$(id).classList.remove("open");
 
 $("chips").innerHTML=CATS.map(c=>`<button class="chip ${c==="All"?"on":""}" data-c="${c}">${c}</button>`).join("")+'<select id="so" aria-label="Sort"><option value="f">Featured</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select>';
@@ -227,7 +269,7 @@ $("bCart").onclick=()=>pan("cart");$("bShop").onclick=()=>pan("shop");$("bStk").
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>shut(b.dataset.close));
 
 /* checkout */
-function nextMonday(){const d=new Date();d.setDate(d.getDate()+((8-d.getDay())%7||7));return d.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})}
+function nextMonday(){return dayStr(S.day+3+Math.floor(Math.random()*3))}
 $("toCo").onclick=()=>{const t=total();
   $("coI").innerHTML=Object.keys(cart).map(k=>{const i=find(k);return `<div class="row"><span class="e">${i.e}</span><span class="n">${esc(i.n)} x ${cart[k]}</span><b>${money(i.p*cart[k])}</b></div>`}).join("");
   $("coT").textContent=money(t);$("payNote").textContent=t>0?`Paid from your Cheap-a-zon Wallet (${money(S.wallet)}).`:`We will deposit ${money(-t)} into your Cheap-a-zon Wallet.`;
@@ -265,7 +307,7 @@ $("stl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
  all()});
 function upgUI(){$("upl").innerHTML=UP.map(u=>{const lv=S.up[u[0]],mx=u[3].length;return `<div class="box"><h3>${u[1]} · Lv ${lv}/${mx}</h3><div class="sm">${u[2]}</div>${lv<mx?`<button class="mini" data-u="${u[0]}">Upgrade (${money(u[3][lv])})</button>`:"<b>MAXED</b>"}</div>`}).join("")}
 $("upl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const u=UP.find(x=>x[0]===b.dataset.u),c=u[3][S.up[u[0]]];if(c>S.wallet)return toast("Not enough in your wallet.");S.wallet-=c;S.up[u[0]]++;all();toast(u[1]+" upgraded!")});
-function stocks(){Object.keys(CO).forEach(k=>{const c=CO[k];S.px[k]=Math.max(2,+(S.px[k]*(1+(Math.random()-.5)*.08+(c.base-S.px[k])/c.base*.03)).toFixed(2));if(S.own[k])S.wallet+=c.div});hdr();if($("stk").classList.contains("open"))stkUI();save()}
+function stocks(){Object.keys(CO).forEach(k=>{const c=CO[k];S.px[k]=Math.max(2,+(S.px[k]*(1+(Math.random()-.5)*.08+(c.base-S.px[k])/c.base*.03)).toFixed(2));if(S.own[k])S.wallet+=c.div});hdr();if($("sp").classList.contains("open"))stkUI();save()}
 const prev=()=>{const p=parseFloat($("sP").value)||0,k=Math.max(1,parseInt($("sK").value)||1);$("sC").textContent=`Upfront cost: ${money(unit(p)*k+1)} (inventory + $1 fee). Your wallet: ${money(S.wallet)}. ${comp(p,$("sG").value)} store products in this category are priced at or below yours and compete for shoppers.`};
 ["sP","sK","sG"].forEach(i=>$(i).addEventListener("input",prev));
 $("toSell").onclick=$("bSell").onclick=()=>{shut("shop");shut("cart");$("sErr").textContent="";prev();open("sell")};
@@ -299,7 +341,7 @@ Object.keys(CO).forEach(k=>{S.px[k]=S.px[k]||CO[k].base;S.cs[k]=S.cs[k]||{fac:1+
 const pick=a=>a[Math.floor(Math.random()*a.length)],r2=n=>Math.round(n*100)/100;
 const rep=()=>S.listings.length?Math.round(S.listings.reduce((t,l)=>t+(l.r||5),0)/S.listings.length*20):100;
 const coRev=k=>(3+2*S.cs[k].fac)*(S.cs[k].inv>0?1:.5)*(.4+S.cs[k].like/100);
-const spark=(a,col)=>{if(a.length<2)return'<div class="sm">Collecting data...</div>';const mn=Math.min(...a),mx=Math.max(...a),r=(mx-mn)||1;return `<svg viewBox="0 0 200 50" width="100%" height="50" preserveAspectRatio="none"><polyline fill="none" stroke="${col}" stroke-width="2" points="${a.map((v,i)=>(i/(a.length-1)*200).toFixed(1)+","+(48-(v-mn)/r*46).toFixed(1)).join(" ")}"/></svg>`};
+const spark=(a,col)=>{if(a.length<2)return'<div class="sm">Collecting data...</div>';const mn=Math.min(...a),mx=Math.max(...a),r=(mx-mn)||1;return `<svg viewBox="0 0 200 50" width="100%" height="50" preserveAspectRatio="none"><polyline fill="none" stroke="${col}" stroke-width="2" points="${a.map((v,i)=>(i/(a.length-1)*200).toFixed(1)+","+(48-(v-mn)/r*46).toFixed(1)).join(" ")}"/></svg><div class="sm" style="display:flex;justify-content:space-between"><span>${dayStr(S.day-a.length)}</span><span>${dayStr(S.day)}</span></div>`};
 function sellIn(l){if(l.stock<=0)return 0;let n=0,sum=0;const base=pr(l.p)*(1+.25*S.up.mk)/(1+comp(l.p,l.g||"Misc")/6)/(1+S.clones.filter(c=>c.lid===l.id).length*1.5/(1+S.up.law))*((l.r||5)/4.5);
  CT.forEach(c=>{if(l.stock<=0)return;const f=S.fac[c.id]||0;if(Math.random()<base*c.dm*(1+.3*f)/CT.length*2){const t=f?0:Math.max(0,c.tax-3*(S.lob[c.id]||0)),r=l.p<0?l.p:l.p*.9*(1-t/100);l.stock--;l.sold++;l.earned+=r;S.wallet+=r;sum+=r;n++}});
  if(n)toast(`Sold ${n}x ${l.n} worldwide: ${money(sum)} after fees and import tax`);return n}
@@ -316,14 +358,14 @@ function market(){const ks=Object.keys(CO);
  for(let j=0;j<4;j++){const p=P[25+Math.floor(Math.random()*(P.length-25))];if(p[2]>0){p[2]=Math.max(.5,r2(p[2]*(.92+Math.random()*.16)));p[3]=Math.max(p[3],r2(p[2]*1.15))}}}
 function stocks(){let inc=0;
  Object.keys(CO).forEach(k=>{const c=CO[k],s=S.cs[k],rv=coRev(k);s.cash+=rv;if(S.own[k])inc+=rv;
-  s.inv-=2+Math.floor(Math.random()*5);if(s.inv<=25&&s.cash>=20){s.cash-=20;s.inv=100}if(s.inv<0)s.inv=0;
-  if(s.cash>80*s.fac&&s.fac<12){s.cash-=80*s.fac;s.fac++}if(s.like<60)s.like=Math.min(60,s.like+.4);
+  s.inv-=2+Math.floor(Math.random()*5);if(s.inv<=25&&s.cash>=20&&!(s.bad>0)&&Math.random()<.7){s.cash-=20;s.inv=Math.min(100,s.inv+20+8*s.fac)}if(s.inv<0)s.inv=0;
+  if(s.cash>80*s.fac&&s.fac<12){s.cash-=80*s.fac;s.fac++}const tl=k==="GLRB"?12:k==="XVID"?95:60;if(s.like<tl)s.like=Math.min(tl,s.like+.4);
   const tg=c.base*(1+.08*(s.fac-1))*(.6+.4*s.like/100);
-  S.px[k]=Math.max(2,r2(S.px[k]*(1+(Math.random()-.5)*.07+(tg-S.px[k])/tg*.05+.004*(S.lob[c.hq]||0))));s.h.push(S.px[k]);if(s.h.length>40)s.h.shift()});
+  S.px[k]=Math.max(50,r2(S.px[k]*(1+(Math.random()-.5)*.2+(tg-S.px[k])/tg*.04+.004*(S.lob[c.hq]||0))));s.h.push(S.px[k]);if(s.h.length>40)s.h.shift()});
  S.wallet+=inc;market();
- S.listings.forEach(l=>{if(Math.random()<.03)clone(l);if(Math.random()<.025){l.r=Math.max(1,(l.r||5)-.4);toast("Rivals review-bombed "+l.n)}});
+ S.listings.forEach(l=>{if(Math.random()<.025){l.r=Math.max(1,(l.r||5)-.4);toast("Rivals review-bombed "+l.n);S.rev.unshift({id:S.uid++,lid:l.id,n:l.n,st:1,d:S.day,t:"Review bomb: one star, do not buy.",ref:0})}});
  const nw=S.wallet+Object.keys(CO).reduce((t,k)=>t+(S.hold[k]||0)*S.px[k],0);S.h.money.push(Math.round(nw));S.h.rep.push(rep());if(S.h.money.length>60){S.h.money.shift();S.h.rep.shift()}
- hdr();grid();if($("stk").classList.contains("open"))stkUI();if($("gr").classList.contains("open"))grUI();save()}
+ hdr();grid();if($("sp").classList.contains("open"))stkUI();if($("gr").classList.contains("open"))grUI();save()}
 function stkUI(){$("stl").innerHTML=Object.keys(CO).map(k=>{const c=CO[k],s=S.cs[k],h=S.hold[k]||0,o=S.own[k],px=S.px[k],pv=s.h[s.h.length-2]||px,ch=(px-pv)/pv*100,low=s.inv<=25,cost=Math.round((SH-h)*px*1.25*(low?.7:1)*100)/100;
  return `<div class="box"><h3>${c.n} (${k})${o?" · YOU OWN IT":""}</h3><div>${money(px)} <b style="color:${ch>=0?"var(--grn)":"var(--red)"}">${ch>=0?"▲":"▼"} ${Math.abs(ch).toFixed(1)}%</b> · HQ ${CT.find(x=>x.id===c.hq).n} · you hold ${h}/${SH}</div>${spark(s.h,ch>=0?"#0b7a3b":"#d9261b")}
 <div class="sm">Factories ${s.fac} · revenue ${money(coRev(k))}/tick · approval ${Math.round(s.like)}% · inventory ${Math.round(s.inv)}%${low?" · LOW STOCK: buyout 30% off":""}</div>`+(o?'<div class="sm"><b>Yours.</b> Its factories, stores and revenue pay into your wallet.</div>':`<button class="mini" data-b="${k}" data-n="1">Buy 1</button><button class="mini" data-b="${k}" data-n="10">Buy 10</button><button class="mini" data-s="${k}">Sell all</button><button class="mini" data-o="${k}">Buy out (${money(cost)})</button>`)+"</div>"}).join("")}
@@ -352,9 +394,9 @@ S.watch=S.watch||{};
 let itemId=null,vb=[0,0,1000,500],mapBuilt=false;const mEl={};
 const bombCost=i=>r2(8+(i.co&&S.px[i.co]?S.px[i.co]*.4:5)+i.r*5);
 function sellIn(l){if(l.ad>0)l.ad--;if(l.stock<=0)return 0;let n=0,sum=0;
- const base=pr(l.p)*(1+.25*S.up.mk)*(l.ad>0?1.6:1)/(1+comp(l.p,l.g||"Misc")/6)/(1+S.clones.filter(c=>c.lid===l.id).length*1.5/(1+S.up.law))*((l.r||5)/4.5);
+ if((l.r||5)<=1)return 0;const base=(MONO()?.5:pr(l.p))*(1+.25*S.up.mk*(1+.3*S.up.ua))*(l.ad>0?1.6:1)*dealBoost(l)*posBonus(l)*(buf("sales")?1.3:1)*(1+Math.min(1,(l.rec||0)*.02))*(S.custMul||1)/(1+comp(l.p,l.g||"Misc")/6)/(1+S.clones.filter(c=>c.lid===l.id).length*1.5/(1+S.up.law))*((l.r||5)/4.5);
  for(const c of CT){if(l.stock<=0)break;const f=S.fac[c.id]||0;
-  if(Math.random()<base*2*c.dm*(1+f)/WS){const t=f?0:Math.max(0,c.tax-3*(S.lob[c.id]||0)),r=l.p<0?l.p:l.p*.9*(1-t/100);l.stock--;l.sold++;l.earned+=r;S.wallet+=r;sum+=r;n++}}
+  if(Math.random()<base*3.5*c.dm*(1+f)*(1+.25*S.up.fb)*adMul(l,c.id)*(S.owned[c.id]?2:1)*(1+(S.fav[c.id]||0)/200)/WS){const t=(f||S.store.hq===c.id)?0:Math.max(0,c.tax-3*(S.lob[c.id]||0)),r=l.p<0?l.p:l.p*.9*(1-t/100)*dealRev(l)*lowRevMul(l);l.stock=Math.max(0,l.stock-dealUnits(l));l.sold++;l.earned+=r;S.wallet+=r;sum+=r;n++;const sc=S.share[c.id]=S.share[c.id]||{};sc.YOU=(sc.YOU||0)+3}}
  if(n)toast(`Sold ${n}x ${l.n} worldwide: ${money(sum)} after fees and import tax`);return n}
 function bomb(id){const i=find(id);if(!i)return;const c=bombCost(i);if(c>S.wallet)return toast("Review bombing this costs "+money(c));S.wallet-=c;
  if(id[0]==="s"){const p=P[+id.slice(1)];p[5]=Math.max(1,+(p[5]-.6).toFixed(1))}else{const k=S.clones.find(x=>"c"+x.id===id);if(k)k.r=Math.max(1,(k.r||3.4)-.6)}
@@ -392,15 +434,398 @@ function bindMap(){const s=$("msvg");
  $("mSel").onchange=e=>{selC=e.target.value;const c=CT.find(x=>x.id===selC);vb=[Math.min(850,Math.max(0,c.cx-75)),Math.min(425,Math.max(0,c.cy-37)),150,75];setVB();mapUI()}}
 function mapUI(){
  if(!mapBuilt){mapBuilt=true;
-  $("mapw").innerHTML=`<div style="display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap"><select id="mSel" aria-label="Country">${CT.slice().sort((a,b)=>a.n.localeCompare(b.n)).map(c=>`<option value="${c.id}">${esc(c.n)}</option>`).join("")}</select><button class="mini" id="zi">Zoom +</button><button class="mini" id="zo">Zoom -</button><button class="mini" id="zr">Reset</button></div><svg id="msvg" viewBox="0 0 1000 500" width="100%" style="background:#2b5876;border-radius:8px;touch-action:none;cursor:grab"><g stroke-linejoin="round">${CT.map(c=>c.d?`<path data-c="${c.id}" d="${c.d}"><title>${esc(c.n)}</title></path>`:`<circle data-c="${c.id}" cx="${c.cx}" cy="${c.cy}" r="3.2"><title>${esc(c.n)}</title></circle>`).join("")}</g></svg><div id="minfo"></div>`;
+  $("mapw").innerHTML=`<div style="display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap"><select id="mSel" aria-label="Country">${CT.slice().sort((a,b)=>a.n.localeCompare(b.n)).map(c=>`<option value="${c.id}">${esc(c.n)}</option>`).join("")}</select><button class="mini" id="zi">Zoom +</button><button class="mini" id="zo">Zoom -</button><button class="mini" id="zr">Reset</button><button class="mini" id="mm">Colors: factories / market leaders</button></div><svg id="msvg" viewBox="0 0 1000 500" width="100%" style="background:#2b5876;border-radius:8px;touch-action:none;cursor:grab"><g stroke-linejoin="round">${CT.map(c=>c.d?`<path data-c="${c.id}" d="${c.d}"><title>${esc(c.n)}</title></path>`:`<circle data-c="${c.id}" cx="${c.cx}" cy="${c.cy}" r="3.2"><title>${esc(c.n)}</title></circle>`).join("")}</g></svg><div id="minfo"></div>`;
   CT.forEach(c=>{mEl[c.id]=$("msvg").querySelector(`[data-c="${c.id}"]`)});bindMap()}
  const ct=CT.find(x=>x.id===selC),f=S.fac[selC]||0,lb=S.lob[selC]||0,tx=f?0:Math.max(0,ct.tax-3*lb);
- CT.forEach(c=>{const e=mEl[c.id];e.setAttribute("fill",["#c9d6b8","#ffd400","#ff9f1c","#e0261b"][S.fac[c.id]||0]);e.setAttribute("stroke",c.id===selC?"#fff":"#3d4a3a");e.setAttribute("stroke-width",c.id===selC?1.6:.3)});
+ CT.forEach(c=>{const e=mEl[c.id];e.setAttribute("fill",mapFill(c.id));e.setAttribute("stroke",c.id===selC?"#fff":"#3d4a3a");e.setAttribute("stroke-width",c.id===selC?1.6:.3)});
  $("mSel").value=selC;
  const hq=Object.keys(CO).filter(k=>CO[k].hq===selC).map(k=>CO[k].n).join(", ")||"none";
- $("minfo").innerHTML=`<div class="box" style="margin-top:10px"><h3>${esc(ct.n)} · ${ct.reg}</h3><div class="sm">Import tax ${tx}%${f?" (waived by your factory)":""} · market size ${ct.dm}x (${Math.round(ct.dm/WS*1000)/10}% of world demand) · your factories ${f}/3 · lobby ${lb}/5</div><div class="sm">Company HQs here: ${esc(hq)}</div>${f<3?`<button class="mini" data-bf="1">Build factory (${money(200*(f+1))})</button>`:"<b>Max factories</b> "}${lb<5?`<button class="mini" data-lb="1">Lobby (${money(150*(lb+1))})</button>`:"<b>Max lobby</b>"}
+ $("minfo").innerHTML=`<div class="box" style="margin-top:10px"><h3>${esc(ct.n)} · ${ct.reg}</h3><div class="sm">Import tax ${tx}%${f?" (waived by your factory)":""} · market size ${ct.dm}x (${Math.round(ct.dm/WS*1000)/10}% of world demand) · your factories ${f}/3 · lobby ${lb}/5</div><div class="sm">Company HQs here: ${esc(hq)}</div><div class="sm">Top seller here: ${esc(leaderOf(selC))}</div>${mapMode?`<div class="sm"><span style="color:#111">■</span> You · ${Object.keys(CO).map((k,i)=>`<span style="color:${COL[i]}">■</span> ${CO[k].n}`).join(" · ")}</div>`:""}${f<3?`<button class="mini" data-bf="1">Build factory (${money(200*(f+1))})</button>`:"<b>Max factories</b> "}${lb<5?`<button class="mini" data-lb="1">Lobby (${money(150*(lb+1))})</button>`:"<b>Max lobby</b>"}
 <p class="sm">Each factory multiplies your sales here (x2, x3, x4) and removes the import tax. Lobbying cuts import tax 3 points per level and lifts the stocks of companies headquartered here. Drag to pan, scroll or use the buttons to zoom.</p></div>`}
 const _mk=market;market=function(){_mk();Object.keys(S.watch).forEach(id=>{const i=items().find(x=>x.id===id);if(i&&i.p<S.watch[id]*.9){toast("Price drop! "+i.n+" is now "+money(i.p));S.watch[id]=i.p}})};
+
+/* v5: big update */
+S.day=S.day||0;S.mk=S.mk||0;S.news=S.news||[];S.sh=S.sh||{};S.fav=S.fav||{};S.share=S.share||{};S.ads=S.ads||[];S.rev=S.rev||[];S.law=S.law||0;S.sub=S.sub||{on:0,price:9.99,n:0};S.order=S.order||[];S.merged=S.merged||{};S.trend=S.trend||{};S.banner=S.banner||"";
+S.up.ua=S.up.ua||0;S.up.fb=S.up.fb||0;
+UP.push(["ua","Unskippable Ads","Your ads work 30% better per level",[200,500]],["fb","Better Factories","Factories produce 25% more per level",[300,700,1500]]);
+CO.GLRB.base=240;if(!S.v5){S.v5=1;S.px.GLRB=240;S.cs.GLRB.cash=50000;S.cs.GLRB.like=12;S.cs.GLRB.fac=8}
+Object.keys(CO).forEach(k=>{S.sh[k]=S.sh[k]||S.cs[k].h.slice()});
+const CEO={GLRB:"V.I.K."},CN=["Alex Morgan","Priya Nair","Hiro Tanaka","Maria Costa","Liam Walsh","Chen Wei","Sofia Rossi","Omar Haddad","Greta Lund","Tom Becker","Aisha Bello","Noah Clark","Lena Fischer"];
+Object.keys(CO).filter(k=>k!=="GLRB").forEach((k,i)=>CEO[k]=CN[i%CN.length]);
+[["🍕","Frozen Pizza 4-Pack",11.99,15,"Food",4.3,5120],["⚽","Soccer Ball",22,30,"Sports",4.6,2210],["📖","Mystery Paperback",8.5,12,"Books",4.2,980],["💄","Lipstick Set",24,35,"Beauty",4.4,3000],["🛞","Car Tire",129,160,"Auto",4.5,740],["🌱","Garden Seed Kit",6.5,9,"Garden",4.6,1500]].forEach(p=>P.push(p));
+NP.push(["Food","🍜","Noodles",8],["Sports","🏸","Racket",45],["Books","📘","Textbook",70],["Beauty","🧴","Face Cream",32],["Auto","🔧","Car Tool Kit",58],["Garden","🪴","Planter",19]);
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const dayStr=n=>{const d=new Date(2027,0,1+Math.max(0,n));return MON[d.getMonth()]+" "+d.getDate()+", "+d.getFullYear()};
+const MONO=()=>Object.keys(CO).every(k=>S.own[k]);
+const dealBoost=l=>l.deal?1+l.deal.f/l.deal.b*.8+l.deal.p/100*2:1,dealRev=l=>l.deal?l.deal.b*(1-l.deal.p/100):1,dealUnits=l=>l.deal?l.deal.b+l.deal.f:1;
+const lowRevMul=l=>Math.min(1,(l.r||5)/3.5)*(l.p>0?1+Math.max(0,5-l.stock)*.06:1);
+const posBonus=l=>{const i=S.order.indexOf(l.id);return 1+.5/(1+(i<0?S.listings.length:i))};
+const adMul=(l,cid)=>{const a=S.ads.find(x=>x.lid===l.id&&x.cid===cid);return(a?a.boost:1)*(buf("ads")?1.5:1)};
+const COL=["#e6194b","#3cb44b","#4363d8","#f58231","#911eb4","#17becf","#f032e6","#8c9a00","#008080","#9a6324","#800000","#808000","#000075","#808080"];
+const mapFill=id=>{if(!mapMode)return["#c9d6b8","#ffd400","#ff9f1c","#e0261b"][Math.min(3,Math.ceil(S.fac[id]||0))];const sc=S.share[id];if(!sc)return"#c9d6b8";let b="",m=0;for(const k in sc)if(sc[k]>m){m=sc[k];b=k}return b==="YOU"?"#111":COL[Object.keys(CO).indexOf(b)]||"#c9d6b8"};
+let mapMode=0;
+$("mapw").addEventListener("click",e=>{if(e.target.id==="mm"){mapMode^=1;mapUI()}});
+/* password gate */
+document.body.insertAdjacentHTML("beforeend",`<div id="gate" style="position:fixed;inset:0;z-index:100;background:#131921;color:#fff;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px"><h1 style="font-family:'Archivo Black',Impact,sans-serif;color:#ffd814;margin:0">Cheap-a-zon</h1><p>Enter the password to continue</p><input id="gp" type="password" aria-label="Password" style="padding:10px;border-radius:6px;border:0"><button class="go" id="gb" style="width:200px">Enter</button><div id="ge" style="color:#ff8a80;min-height:1.2em"></div></div>`);
+try{if(localStorage.getItem("caz_ok")==="1")$("gate").remove()}catch(e){}
+const gt=()=>{if($("gp").value==="Rosa"){try{localStorage.setItem("caz_ok","1")}catch(e){}$("gate").remove()}else $("ge").textContent="Wrong password"};
+if($("gb")){$("gb").onclick=gt;$("gp").onkeydown=e=>{if(e.key==="Enter")gt()}}
+/* news */
+const EV=[["The economy is booming!",1.2],["Recession fears hit global markets.",-1.4],["A trade war spooks investors.",-.8],["A tech breakthrough lifts markets.",.9]];
+function news(t,k){S.news.unshift({d:S.day,t});if(S.news.length>200)S.news.pop();if(k!=="q")toast("📰 "+t)}
+document.body.insertAdjacentHTML("beforeend",`<aside class="panel" id="nw" aria-label="News"><h2>📰 Cheap-a-zon News</h2><div id="nwm" class="sm"></div><div class="box"><h3>Propaganda</h3><select id="nwC" style="width:100%;padding:8px"></select><button class="go" id="nwP" style="margin-top:6px">Spread propaganda ($60)</button></div><div class="list" id="nwl"></div><button class="lk" id="nwx">Close</button></aside>`);
+PN.push("nw");$("nwx").onclick=()=>shut("nw");$("bNews").onclick=()=>pan("nw");
+$("nwC").innerHTML=Object.keys(CO).map(k=>`<option value="${k}">${CO[k].n}</option>`).join("");
+$("nwP").onclick=()=>{if(60>S.wallet)return toast("Propaganda costs $60.");const k=$("nwC").value;S.wallet-=60;S.cs[k].like=Math.max(5,S.cs[k].like-8);S.px[k]=r2(S.px[k]*.97);news("Leaked report: "+CO[k].n+" accused of shady practices.");all()};
+function newsUI(){const tr=Object.keys(S.trend).filter(c=>S.trend[c].until>S.day).map(c=>`${S.trend[c].cat} in ${CT.find(x=>x.id===c).n}`).join(" · ")||"none";
+ $("nwm").innerHTML=`${dayStr(S.day)} · ${S.mk>.4?"📈 Economy booming":S.mk<-.4?"📉 Economy shrinking":"➖ Economy steady"}<br>Trending now: ${esc(tr)}`;
+ $("nwl").innerHTML=S.news.map(n=>`<div class="row"><span class="n"><b>${dayStr(n.d)}</b><br>${esc(n.t)}</span></div>`).join("")||'<p class="sm">No news yet.</p>'}
+/* court + cheats */
+function court(){S.wallet-=10000;const o=document.createElement("div");o.style.cssText="position:fixed;inset:0;z-index:200;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;text-align:center;font-family:Georgia,serif;padding:20px";document.body.appendChild(o);
+ const L=["⚖️ ORDER IN THE COURT","Cheap-a-zon v. You: buying over 25 of one negative-priced item.","The jury finds you... a SCAMMER.","You are fined $10,000."];let i=0;
+ const t=setInterval(()=>{if(i<L.length)o.insertAdjacentHTML("beforeend",`<div style="font-size:1.4rem">${L[i++]}</div>`);else{clearInterval(t);o.insertAdjacentHTML("beforeend",'<button class="go" style="width:160px">Leave court</button>');o.querySelector("button").onclick=()=>{o.remove();all()}}},1400)}
+const _os=$("addr").onsubmit;
+$("addr").onsubmit=e=>{const n=$("aN").value.trim(),a=$("aS").value.trim();
+ if(n==="RESET"){e.preventDefault();try{localStorage.removeItem("caz")}catch(x){}location.reload();return}
+ if(a==="8802"){e.preventDefault();S.wallet-=1e6;toast("-$1,000,000");all();return}
+ if(Object.keys(cart).some(k=>{const i=find(k);return i&&i.p<0&&cart[k]>25})){e.preventDefault();cart={};shut("co");all();court();return}
+ if(n==="Daniel Maltsev"){S.wallet+=1e6;toast("Free $1,000,000!")}
+ _os(e)};
+/* lawyers, cloning, suing */
+const sueCost=i=>Math.round(30+((i&&i.co&&S.cs[i.co])?S.cs[i.co].like:50)*4);
+function clone(l,k){if(!S.listings.includes(l)||S.clones.filter(c=>c.lid===l.id).length>=3)return;
+ if(!k){const ks=Object.keys(CO).filter(x=>!S.own[x]&&(S.hold[x]||0)/SH<.3);if(!ks.length)return;k=pick(ks)}
+ S.clones.push({id:S.uid++,lid:l.id,e:l.e,n:l.n,p:l.p>0?Math.round(l.p*90)/100:l.p-1,rv:0,g:l.g||"Misc",co:k,r:3.4});S.px[k]=r2(S.px[k]*1.03);all();news(CO[k].n+" copied your "+l.n+"! You can sue them.")}
+function sue(id){const c=S.clones.find(x=>x.id===id);if(!c)return;const k=c.co||"GLRB",cost=sueCost({co:k});if(cost>S.wallet)return toast("The lawsuit costs "+money(cost));S.wallet-=cost;
+ if(Math.random()<.01*(1+S.law+(buf("law")?5:0))){const pay=r2(Math.max(50,c.rv*Math.abs(c.p))*2);S.wallet+=pay;S.clones=S.clones.filter(x=>x!==c);S.px[k]=r2(S.px[k]*.92);news("You won a lawsuit against "+CO[k].n+" and were paid "+money(pay)+"!")}else toast("Lawsuit lost. Buy more lawyers to improve your odds.");all()}
+function lawUI(){$("tb-law").innerHTML=`<div class="box"><h3>Your legal team</h3><div>Lawyers: <b>${S.law}</b> · Lawsuit win chance: <b>${1+S.law}%</b></div><p class="sm">With 0 lawyers you win 1% of the time. Each lawyer adds 1%. Suing a company people love costs more; suing a hated one is cheap. A win pays double what the copycat earned.</p><button class="go" data-hl="1">Hire a lawyer (${money(100*(S.law+1))})</button></div>`}
+/* stocks menu */
+let selS=null;
+function stkUI(){const ks=Object.keys(CO),n0=(S.sh.ZORB||[]).length;
+ const chart=`<svg viewBox="0 0 300 120" width="100%" style="background:var(--bg);border-radius:6px">${ks.map((k,i)=>{const a=S.sh[k]||[];if(a.length<2)return"";const b=a[0];return `<polyline fill="none" stroke="${COL[i]}" stroke-width="${selS===k?2.6:1.1}" opacity="${!selS||selS===k?1:.1}" points="${a.map((v,j)=>(j/(a.length-1)*300).toFixed(1)+","+(118-Math.min(1,Math.max(0,(v/b-.4)/1.8))*114).toFixed(1)).join(" ")}"/>`}).join("")}</svg>`;
+ const legend=`<button class="mini" data-sel="">Show all</button>`+ks.map((k,i)=>`<button class="mini" data-sel="${k}" style="border-color:${COL[i]};${selS===k?"font-weight:700;background:"+COL[i]+"33":""}">${k}</button>`).join("");
+ const hold=ks.filter(k=>S.hold[k]).map(k=>{const f=S.hold[k]/SH;return `${CO[k].n}: ${S.hold[k]} shares (${Math.round(f*100)}%)${S.own[k]?" · OWNED":f>.5?" · passive income":f>.3?" · influence":""}`}).join("<br>")||"You own no shares yet.";
+ $("stl").innerHTML=`<div class="box"><h3>All companies since the game began</h3>${chart}<div class="sm">${dayStr(S.day-n0)} to ${dayStr(S.day)} · each line shows growth since start. Pick a company to highlight it.</div><div>${legend}</div></div><div class="box"><h3>Your stocks</h3><div class="sm">${hold}</div><p class="sm">30%+ = they stop copying you. 50%+ = passive income. Buy out the rest to merge and get everything.</p></div>`
+ +ks.map(k=>{const c=CO[k],s=S.cs[k],h=S.hold[k]||0,o=S.own[k],px=S.px[k],pv=s.h[s.h.length-2]||px,ch=(px-pv)/pv*100,low=s.inv<=25,cost=Math.round((SH-h)*px*1.25*(low?.7:1)*100)/100;
+ return `<div class="box"><h3>${c.n} (${k})${o?" · YOU OWN IT":""}</h3><div>${money(px)} <b style="color:${ch>=0?"var(--grn)":"var(--red)"}">${ch>=0?"▲":"▼"} ${Math.abs(ch).toFixed(1)}%</b> · CEO ${CEO[k]} · HQ ${CT.find(x=>x.id===c.hq).n} · you hold ${h}/${SH}</div>${spark(s.h,ch>=0?"#0b7a3b":"#d9261b")}<div class="sm">Factories ${s.fac} · revenue ${money(coRev(k))}/day · approval ${Math.round(s.like)}% · cash ${money(s.cash)} · inventory ${Math.round(s.inv)}%${low?" · LOW STOCK: buyout 30% off":""}${s.bad>0?" · IN TROUBLE":""}</div>`
+ +(o?'<div class="sm"><b>Merged with you.</b> Its money, income, products and factories are yours.</div>':`<button class="mini" data-b="${k}" data-n="1">Buy 1</button><button class="mini" data-b="${k}" data-n="10">Buy 10</button><button class="mini" data-b="${k}" data-n="50">Buy 50</button><button class="mini" data-sp="${k}:10">Sell 10</button><button class="mini" data-s="${k}">Sell all</button><button class="mini" data-o="${k}">Buy out (${money(cost)})</button>`)+"</div>"}).join("")}
+$("stl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.sel!==undefined){selS=d.sel||null;stkUI()}
+ if(d.sp){const[k,n]=d.sp.split(":"),m=Math.min(+n,S.hold[k]||0);S.wallet+=m*S.px[k];S.hold[k]=(S.hold[k]||0)-m;all()}});
+/* market simulation */
+const RT={5:["Love it!","Fast shipping, great quality.","Best purchase ever."],3:["It's okay.","Average product.","Does the job."],1:["Terrible.","Broke in a day.","Total scam."]};
+const _st=stocks;let minT=0;
+stocks=function(){_st();S.day++;S.mk=S.mk*.92+(Math.random()-.5)*.5;
+ Object.keys(CO).forEach(k=>{const s=S.cs[k];
+  if(s.bad>0){s.bad--;S.px[k]=r2(Math.max(2,S.px[k]*.985));s.cash*=.97;s.like=Math.max(5,s.like-.3)}
+  else if(Math.random()<.008){s.bad=15;news(CO[k].n+" is in serious trouble and losing money.")}
+  else if(Math.random()<.008){s.like=Math.min(100,s.like+10);news(CO[k].n+" launches a hit campaign.")}
+  S.px[k]=Math.max(50,r2(S.px[k]*(1+S.mk/35)));(S.sh[k]=S.sh[k]||[]).push(S.px[k]);if(S.sh[k].length>1500)S.sh[k].shift();
+  const fr=(S.hold[k]||0)/SH;
+  if(S.own[k]&&!S.merged[k]){S.merged[k]=1;S.wallet+=s.cash;s.cash=0;toast("Merged with "+CO[k].n+": you got its cash, income, products and factories.")}
+  else if(fr>.5&&!S.own[k])S.wallet+=coRev(k)*.4});
+ if(Math.random()<.12){const e=pick(EV);S.mk=Math.max(-2.5,Math.min(2.5,S.mk+e[1]));news(e[0])}
+ if(Math.random()<.1){const c=pick(CT),cat=pick(["Fun","Tech","Home","Fashion","Food","Sports","Books","Beauty","Auto","Garden"]);S.trend[c.id]={cat,until:S.day+20};news(cat+" is trending in "+c.n+"!")}
+ for(let j=0;j<20;j++){const c=pick(CT),k=pick(Object.keys(CO)),sc=S.share[c.id]=S.share[c.id]||{};sc[k]=(sc[k]||0)+Math.max(.2,S.cs[k].like/60)*(1-(S.rt[c.id]||0)/100)*(S.blk[c.id]?.4:1)*(S.owned[c.id]?0:1)}
+ if(++minT>=17){minT=0;Object.keys(CO).forEach(k=>{if(!S.own[k]&&(S.hold[k]||0)/SH<.3&&S.listings.length&&Math.random()<.1)clone(pick(S.listings),k)})}
+ if(S.sub.on){S.sub.n=Math.floor(rep()*6/(1+S.sub.price/5));S.wallet+=S.sub.n*S.sub.price/30}
+ S.listings.forEach(l=>{(l.ph=l.ph||[]).push(l.p);if(l.ph.length>40)l.ph.shift();
+  if(l.sold&&Math.random()<.08){const st=Math.random()<(l.r||5)/6?5:Math.random()<.5?1:3;S.rev.unshift({id:S.uid++,lid:l.id,n:l.n,st,d:S.day,t:RT[st][Math.floor(Math.random()*3)],ref:st<3&&Math.random()<.4?l.p:0});l.r=Math.max(1,Math.min(5,(l.r||5)+(st-3)*.06));if(S.rev.length>60)S.rev.pop()}});
+ if(Math.random()<.04&&S.listings.length){const l=pick(S.listings),k=pick(Object.keys(CO));l.r=Math.max(1,(l.r||5)-.3);news(CO[k].n+" spreads rumors about your brand.");S.rev.unshift({id:S.uid++,lid:l.id,n:l.n,st:1,d:S.day,t:"Review bomb by "+CO[k].n+" fans: "+pick(["Awful, avoid!","Total scam, do not buy.","Worst purchase ever."]),ref:0})}
+ if(MONO()&&!S.monoOn){S.monoOn=1;news("You now hold a MONOPOLY. Politicians are watching.")}
+ if(S.monoOn&&Math.random()<.004){S.wallet=Math.round(S.wallet/2);S.own={};S.hold={};S.merged={};S.monoOn=0;news("Politicians broke up your monopoly! You lost half your money and every company.")}
+ S.ads=S.ads.filter(a=>--a.t>0);
+ hdr();grid();msUI();newsUI();if($("sp").classList.contains("open"))stkUI();save()};
+const _mk2=market;market=function(){_mk2();P.forEach((p,i)=>{(p[9]=p[9]||[]).push(p[2]);if(p[9].length>40)p[9].shift();if(i>=25&&p[5]<2.5&&p[2]>1)p[2]=r2(p[2]*.97)})};
+/* My Shop screen */
+document.body.insertAdjacentHTML("beforeend",`<div class="ov" id="ms" style="z-index:18"><div class="in" style="max-width:900px"><div style="display:flex;justify-content:space-between;align-items:center"><h2>My Shop</h2><button class="lk" id="msx">Close ✕</button></div><div id="mst" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px"></div><div id="msb"></div></div></div><div class="ov" id="cp"><div class="in" style="max-width:900px"><button class="lk" id="cpx">← Back</button><div id="cpb"></div></div></div>`);
+const TABS=[["prod","Products"],["fin","Finance"],["upg","Upgrades"],["ads","Ads"],["rev","Reviews"],["sub","Subscription"],["law","Lawyers"],["pg","Store page"]];let curT="prod";
+$("mst").innerHTML=TABS.map(t=>`<button class="chip" data-t="${t[0]}" style="color:var(--ink);border-color:var(--ink)">${t[1]}</button>`).join("");
+$("msb").innerHTML=TABS.map(t=>`<div id="tb-${t[0]}" style="display:none"></div>`).join("");
+$("tb-prod").innerHTML='<button class="go" id="newP" style="width:auto;padding:10px 16px;margin-bottom:8px">+ List a new product</button> <button class="lk" id="myS">View my store page</button>';
+$("tb-prod").append($("shopSum"),$("sl"));$("tb-upg").append($("upl"));$("tb-fin").append($("grw"));
+$("newP").onclick=()=>$("bSell").onclick();$("myS").onclick=()=>storePage("YOU");
+function finUI(){grUI();const m=S.h.money,inc=m.slice(1).map((v,i)=>v-m[i]);$("grw").insertAdjacentHTML("beforeend",`<div class="box"><h3>Income per day</h3>${spark(inc,"#232f3e")}</div>`)}
+function msTab(t){curT=t;TABS.forEach(x=>{$("tb-"+x[0]).style.display=x[0]===t?"":"none"});document.querySelectorAll("#mst .chip").forEach(c=>c.classList.toggle("on",c.dataset.t===t));({prod:shopUI,fin:finUI,upg:upgUI,ads:adsUI,rev:revUI,sub:subUI,law:lawUI,pg:pgUI,ord:ordUI,ref:refUI,loan:loanUI,brd:boardUI})[t]()}
+function msUI(){if(!$("ms").classList.contains("open")||curT==="ads"||curT==="pg"||curT==="loan"||curT==="brd")return;if(curT==="sub"){const n=$("subn");if(n)n.textContent=S.sub.n;return}msTab(curT)}
+$("mst").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b)msTab(b.dataset.t)});
+$("bShop").onclick=()=>{msTab(curT);open("ms")};$("msx").onclick=()=>shut("ms");$("cpx").onclick=()=>shut("cp");
+function pad(host){host.innerHTML=`<canvas width="300" height="150" style="background:#fff;border:2px solid var(--ink);border-radius:6px;touch-action:none;width:100%;max-width:420px"></canvas><div><input type="color" value="#e0261b" aria-label="Color"> <input type="range" min="1" max="20" value="5" aria-label="Brush size"> <button class="mini">Clear</button></div>`;
+ const cv=host.querySelector("canvas"),g=cv.getContext&&cv.getContext("2d");if(!g)return cv;const q=host.querySelectorAll("input,button");let dn=0;g.fillStyle="#fff";g.fillRect(0,0,300,150);g.lineCap="round";
+ const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*300/r.width,(e.clientY-r.top)*150/r.height]};
+ cv.onpointerdown=e=>{dn=1;const[x,y]=pos(e);g.strokeStyle=q[0].value;g.lineWidth=+q[1].value;g.beginPath();g.moveTo(x,y);g.lineTo(x+.1,y);g.stroke()};
+ cv.onpointermove=e=>{if(!dn)return;const[x,y]=pos(e);g.lineTo(x,y);g.stroke()};cv.onpointerup=cv.onpointerleave=()=>{dn=0};
+ q[2].onclick=()=>{g.fillStyle="#fff";g.fillRect(0,0,300,150)};return cv}
+let adCv=null,pgCv=null;
+const cOpts=()=>CT.slice().sort((a,b)=>a.n.localeCompare(b.n)).map(c=>`<option value="${c.id}">${esc(c.n)}</option>`).join("");
+function adsUI(){const T=$("tb-ads");if(!S.listings.length){T.innerHTML='<p class="sm">List a product first, then design ads for it.</p>';return}
+ T.innerHTML=`<p class="sm">Draw your own ad, pick a product and a country, and run it. Good ads boost sales there but lower your favorability. Blank or messy ads get criticized. Ads matching a local trend work even better.</p><div id="adPad"></div><div class="two" style="margin-top:8px"><label class="f">Product<select id="adL">${S.listings.map(l=>`<option value="${l.id}">${esc(l.n)}</option>`).join("")}</select></label><label class="f">Country<select id="adC">${cOpts()}</select></label></div><button class="go" data-ar="1">Run ad (cost depends on the country)</button><div class="sm">Ads running now: ${S.ads.length}</div>`;adCv=pad($("adPad"))}
+function pgUI(){$("tb-pg").innerHTML=`<p class="sm">Draw a banner for your store page. Products higher on your page sell better: reorder them on the page itself.</p><div id="pgPad"></div><button class="go" data-pg="save" style="margin-top:8px;width:auto;padding:10px 16px">Save banner</button> <button class="lk" data-pg="view">View my store page</button>`;pgCv=pad($("pgPad"))}
+function revUI(){const L=S.rev.slice(0,15);$("tb-rev").innerHTML=L.length?L.map(r=>`<div class="box"><div>${"★".repeat(r.st)}${"☆".repeat(5-r.st)} <b>${esc(r.n)}</b> · ${dayStr(r.d)}</div><div>${esc(r.t)}${r.ref?` <b>(Wants a refund: ${money(r.ref)})</b>`:""}</div>${r.ref?`<button class="mini" data-rv="ok:${r.id}">Allow refund (reputation drops)</button><button class="mini" data-rv="no:${r.id}">Deny</button>`:""}<button class="mini" data-rv="resp:${r.id}">${r.done?"Responded":"Respond"}</button><button class="mini" data-rv="del:${r.id}">Delete ($15)</button></div>`).join(""):'<p class="sm">No customer reviews yet. They arrive as your products sell.</p>'}
+function subUI(){$("tb-sub").innerHTML=`<p class="sm">Charge a monthly price for exclusive products and faster shipping. Subscribers grow with your reputation and shrink as the price rises.</p><div class="box"><label class="f">Monthly price ($)<input id="subP" type="number" min="1" step="0.5" value="${S.sub.price}"></label><div>Subscribers: <b id="subn">${S.sub.n}</b> · Status: <b>${S.sub.on?"ACTIVE":"off"}</b></div><button class="go" data-sub="1">${S.sub.on?"Stop service":"Start Cheap-Prime Plus"}</button></div>`}
+$("msb").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.hl){const c=100*(S.law+1);if(c>S.wallet)return toast("A lawyer costs "+money(c));S.wallet-=c;S.law++;all();lawUI()}
+ if(d.sub){S.sub.price=Math.max(1,+$("subP").value||9.99);S.sub.on=S.sub.on?0:1;subUI()}
+ if(d.pg==="save"){try{S.banner=pgCv.toDataURL();save();toast("Banner saved!")}catch(x){toast("Could not save the banner.")}}
+ if(d.pg==="view")storePage("YOU");
+ if(d.rv){const[a,id]=d.rv.split(":"),r=S.rev.find(x=>x.id==id),l=r&&S.listings.find(x=>x.id===r.lid);if(!r)return;
+  if(a==="resp"){r.done=1;if(l&&r.st<3)l.r=Math.min(5,(l.r||5)+.1)}
+  if(a==="del"){if(15>S.wallet)return toast("Costs $15.");S.wallet-=15;if(l&&r.st<3)l.r=Math.min(5,(l.r||5)+(3-r.st)*.06);S.rev=S.rev.filter(x=>x!==r)}
+  if(a==="ok"){S.wallet-=r.ref;if(l)l.r=Math.max(1,(l.r||5)-.15);S.rev=S.rev.filter(x=>x!==r)}
+  if(a==="no")S.rev=S.rev.filter(x=>x!==r);
+  all();revUI()}
+ if(d.ar){const l=S.listings.find(x=>x.id==$("adL").value),cid=$("adC").value,ct=CT.find(x=>x.id===cid),cost=r2(30+ct.dm*12);if(cost>S.wallet)return toast("This ad costs "+money(cost));S.wallet-=cost;
+  let cov=.1;try{const g=adCv.getContext("2d").getImageData(0,0,300,150).data;let n=0;for(let i=0;i<g.length;i+=4)if(g[i]<245||g[i+1]<245||g[i+2]<245)n++;cov=n/45000}catch(x){}
+  const crit=cov<.04||cov>.5,tr=S.trend[cid]&&S.trend[cid].cat===l.g&&S.trend[cid].until>S.day;let boost=crit?.8:1.8*(1+.3*S.up.ua);if(tr)boost*=1.5;
+  S.ads.push({lid:l.id,cid,t:20,boost});S.fav[cid]=Math.max(-50,Math.min(50,(S.fav[cid]||0)-(crit?12:2)));
+  toast(crit?(cov<.04?"Critics call your blank ad lazy.":"Critics say your ad is an ugly mess.")+" Sales dip and "+ct.n+" likes you less.":"Nice ad! Sales boosted in "+ct.n+(tr?" (it matches a local trend!)":"")+", but locals like you a bit less.");
+  news("Your ad ran in "+ct.n+": "+(crit?"criticized.":"a hit."),"q");all()}});
+/* store pages */
+function storePage(k){const you=k==="YOU",c=CO[k];S.order=S.order.filter(id=>S.listings.some(l=>l.id===id));S.listings.forEach(l=>{if(!S.order.includes(l.id))S.order.push(l.id)});
+ let L=items().filter(x=>you?(x.mine||S.own[x.co]):k==="CAZ"?!x.co&&!x.mine&&!x.evil:x.co===k&&!x.mine);
+ if(you)L.sort((a,b)=>(a.mine?S.order.indexOf(+a.id.slice(1)):999)-(b.mine?S.order.indexOf(+b.id.slice(1)):999));
+ $("cpb").innerHTML=`<h2>${you?esc(S.store.name):c?c.n:"Cheap-a-zon"}</h2>${!you&&c?banner(k):""}${you&&S.banner?`<img src="${S.banner}" alt="Store banner" style="width:100%;max-width:420px;border-radius:6px">`:""}<div class="sm">${c?`CEO ${CEO[k]} · approval ${Math.round(S.cs[k].like)}% · stock ${money(S.px[k])}`:you?"Products at the top sell best. Use the arrows to reorder.":"The house brand."}</div>`+(L.map(i=>`<div class="row" data-oi="${i.id}" style="cursor:pointer"><span class="e">${i.e}</span><span class="n">${esc(i.n)}<br><b>${money(i.p)}</b></span>${you&&i.mine?`<button class="mini" data-mv="up:${i.id}">▲</button><button class="mini" data-mv="dn:${i.id}">▼</button>`:""}</div>`).join("")||'<p class="sm">Nothing here yet.</p>');if(you){const T=THEMES[S.store.theme]||THEMES.sun;$("cpb").style.cssText="background:"+T[0]+";color:"+T[1]+";padding:16px;border-radius:12px"}else $("cpb").style.cssText="";shut("ms");open("cp")}
+$("cpb").addEventListener("click",e=>{const m=e.target.closest("[data-mv]");if(m){const[a,id]=m.dataset.mv.split(":"),n=+id.slice(1),i=S.order.indexOf(n),j=a==="up"?i-1:i+1;if(i>-1&&j>=0&&j<S.order.length){[S.order[i],S.order[j]]=[S.order[j],S.order[i]]}save();return storePage("YOU")}
+ const r=e.target.closest("[data-oi]");if(r){shut("cp");itemPage(r.dataset.oi)}});
+/* item page */
+const DESC={Fun:"Hours of fun for all ages.",Tech:"Cutting-edge tech with a one-year warranty.",Home:"Make your home cozier.",Fashion:"Look sharp, feel great.",Misc:"Everyday essentials.",Food:"Fresh, tasty and ready to eat.",Sports:"Built for performance.",Books:"A must-read for every shelf.",Beauty:"Glow up with every use.",Auto:"Keeps you moving.",Garden:"Grow something great.",Yours:"Posted by the seller."};
+function itemPage(id){const i=find(id);if(!i){shut("itm");return}itemId=id;const co=i.co,s=co&&S.cs[co],c=co&&CO[co],l=i.mine&&S.listings.find(x=>"u"+x.id===id),idx=id[0]==="s"?+id.slice(1):-1,hist=l?l.ph||[]:idx>=0?P[idx][9]||[]:[];
+ let act;
+ if(l)act=`<div class="sm">Stock ${l.stock} · sold ${l.sold} · earned ${money(l.earned)} · rating ${(l.r||5).toFixed(1)}${l.deal?" · deal: buy "+l.deal.b+" get "+l.deal.f+" free, "+l.deal.p+"% off":""}</div><button class="mini" data-a="p-">Price -10%</button><button class="mini" data-a="p+">Price +10%</button><button class="mini" data-a="fx">Buy reviews ($40)</button><button class="mini" data-a="re">Restock +10 (${money(unit(l.p)*10)})</button><div class="sm" style="margin-top:6px">Deal: buy <input id="dB" type="number" min="1" value="1" style="width:46px"> get <input id="dF" type="number" min="0" value="1" style="width:46px"> free, <input id="dP" type="number" min="0" max="90" value="0" style="width:46px">% off</div><button class="mini" data-a="deal">Apply deal</button><button class="mini" data-a="nodeal">No deal</button><button class="mini" data-a="rm">Delete item</button><button class="mini" data-a="store">My store</button>`;
+ else{const cp=i.p>0?r2(i.p*.9):i.p-1;act=`<button class="add" style="padding:8px 14px;width:100%" data-a="cart">Add to cart</button><div style="display:flex;flex-direction:column;gap:5px;margin-top:8px"><button class="mini" data-a="whole">Wholesale order: 10 units to your warehouse (${money(i.p>0?r2(i.p*8):0)})</button><button class="mini" data-a="rev">Write a 5-star review (free)</button><button class="mini" data-a="bomb">Review bomb (${money(bombCost(i))})</button><button class="mini" data-a="clone">Clone and sell it (${money(unit(cp)*10+1)})</button>${co&&!S.own[co]?`<button class="mini" data-a="buy">Buy 10 shares (${money(S.px[co]*10)})</button>`:""}<button class="mini" data-a="watch">${id in S.watch?"Stop watching":"Watch price"}</button><button class="mini" data-a="store">Visit seller store</button>${id[0]==="c"?`<button class="mini" data-a="sue">Sue the copycat (${money(sueCost(i))})</button>`:""}</div>`}
+ $("itmb").innerHTML=`<button class="lk" id="itmx">← Back to store</button><div style="display:flex;gap:16px;flex-wrap:wrap"><div style="flex:1;min-width:200px"><div class="pic" style="font-size:7rem">${i.e}</div></div><div style="flex:2;min-width:240px"><h2 style="margin:0">${esc(i.n)}</h2><div class="st">${"★".repeat(Math.round(i.r))}<span>${"★".repeat(5-Math.round(i.r))} ${i.r.toFixed(1)} · ${i.rv.toLocaleString()} ratings</span></div><div class="pr ${i.p<0?"neg":""}">${money(i.p)}${i.w>i.p?`<s>${money(i.w)}</s>`:""}</div>
+<p>${esc(i.s)} says: ${esc(DESC[i.c]||"A great product.")} Customers rate it ${i.r.toFixed(1)} out of 5.</p>${perkTxt(i)}${i.co&&S.cs[i.co]&&S.cs[i.co].inv<=25?'<div class="sm" style="color:var(--red)">Low stock: the price is higher</div>':""}<div class="sm">Price trend</div>${spark(hist,"#b12704")}<div class="sm">${c?`Seller inventory ${Math.round(s.inv)}%${s.inv<=25?" (running low, restocking soon)":""} · CEO ${CEO[co]}`:l?`${l.stock} left`:"Ships from Cheap-a-zon"} · Delivery by ${dayStr(S.day+3)}</div>${c?`<div class="sm">${c.n} stock ${money(S.px[co])}${S.own[co]?" · YOU OWN THIS COMPANY":""}</div>${spark(s.h,"#0b7a3b")}`:""}</div><div class="box" style="flex:1;min-width:210px"><h3>${l?"Manage your product":"Buy box"}</h3>${act}</div></div>${l?revBox(l):""}`;open("itm")}
+$("itmb").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,id=itemId,i=find(id);if(!i)return;const l=S.listings.find(x=>"u"+x.id===id);
+ if(a==="store"){shut("itm");return storePage(l?"YOU":i.co||"CAZ")}
+ if(a==="rev"&&id[0]==="s"){const p=P[+id.slice(1)];p[5]=Math.min(5,+(p[5]+.1).toFixed(1));toast("Thanks for your review!")}
+ if(a==="deal"&&l){l.deal={b:Math.max(1,+$("dB").value||1),f:Math.max(0,+$("dF").value||0),p:Math.min(90,Math.max(0,+$("dP").value||0))};toast("Deal applied!")}
+ if(a==="nodeal"&&l){delete l.deal}
+ all();itemPage(id)});
+const leaderOf=id=>{const sc=S.share[id];if(!sc)return"nobody yet";let b="",m=0;for(const k in sc)if(sc[k]>m){m=sc[k];b=k}return b==="YOU"?"You":CO[b]?CO[b].n:"nobody yet"};
+
+/* v6: supply chain, map page, stocks page */
+S.fl=S.fl||[];S.wh=S.wh||[];S.routes=S.routes||[];S.ws=S.ws||0;S.rt=S.rt||{};S.blk=S.blk||{};S.buffs=S.buffs||[];
+const cc=id=>CT.find(c=>c.id===id),econ=c=>.6+Math.sqrt(c.dm),dist=(a,b)=>Math.hypot(a.cx-b.cx,a.cy-b.cy);
+const nF=id=>S.fl.filter(f=>f.c===id).length,capF=c=>Math.max(1,Math.min(8,1+Math.floor(c.dm*1.2)+Math.floor((S.fav[c.id]||0)/25)));
+const fCost=c=>Math.round(120*econ(c)*(1+nF(c.id)*.5))*(S.owned[c.id]?0:1),uCost=f=>Math.round(100*econ(cc(f.c))*f.lv),wCost=c=>Math.round(90*econ(c)),rCost=(a,b,m)=>Math.round(m==="air"?150+dist(a,b)*1.1:40+dist(a,b)*.35);
+const hasInf=id=>S.fl.some(f=>f.c===id)||S.wh.some(w=>w.c===id),routeOk=r=>hasInf(r.a)&&hasInf(r.b);
+function recalc(){S.fac={};S.fl.forEach(f=>{S.fac[f.c]=(S.fac[f.c]||0)+f.lv*.5})}
+if(!S.migF){S.migF=1;Object.keys(S.fac).forEach(c=>{for(let i=0;i<Math.round(S.fac[c]);i++)S.fl.push({id:S.uid++,c,lv:1})})}
+recalc();
+/* scarcity, perks, banners */
+const scar=(p,co)=>co&&S.cs[co]&&S.cs[co].inv<=25&&p>0?r2(p*(1+(25-S.cs[co].inv)/80)):p;
+const scarL=l=>l.p>0?r2(l.p*(1+Math.max(0,5-l.stock)*.06)):l.p;
+const PERKS=[["sales","Sales +30% for 40 days"],["cheap","Inventory costs -25% for 40 days"],["ads","Your ads work 50% better for 40 days"],["law","+5% lawsuit chance for 60 days"],["debuff","A random rival loses 10 approval and 5% stock"]];
+const perkOf=i=>(i&&i.id[0]==="s"&&!i.co&&+i.id.slice(1)%2===1)?PERKS[(+i.id.slice(1)>>1)%5]:null;
+const perkTxt=i=>{const p=perkOf(i);return p?`<div class="sm" style="color:var(--grn)"><b>Perk when you buy it:</b> ${p[1]}</div>`:""};
+function buf(k){return S.buffs.some(b=>b.k===k)}
+function applyPerk(k){if(k==="debuff"){const r=pick(Object.keys(CO).filter(x=>!S.own[x]));if(r){S.cs[r].like=Math.max(5,S.cs[r].like-10);S.px[r]=r2(S.px[r]*.95);news("Your purchase hurt "+CO[r].n+"!")}}else{S.buffs.push({k,t:k==="law"?60:40});toast("Perk active: "+PERKS.find(p=>p[0]===k)[1])}}
+const _os2=$("addr").onsubmit;
+$("addr").onsubmit=e=>{const snap=Object.keys(cart).map(k=>find(k));_os2(e);setTimeout(()=>{if($("coD").style.display==="block")snap.forEach(i=>{const p=perkOf(i);if(p)applyPerk(p[0])})},1200)};
+const banner=k=>{let h=0;for(const ch of k)h=(h*31+ch.charCodeAt(0))>>>0;const R=()=>{h=(h*1664525+1013904223)>>>0;return h/4294967296},c=COL[Object.keys(CO).indexOf(k)];
+ return `<svg viewBox="0 0 300 80" width="100%" style="max-width:420px;border-radius:6px;background:${c}22">${Array.from({length:9},()=>`<circle cx="${(R()*300).toFixed(0)}" cy="${(R()*80).toFixed(0)}" r="${(6+R()*22).toFixed(0)}" fill="${c}" opacity="${(.2+R()*.5).toFixed(2)}"/>`).join("")}<text x="12" y="48" font-size="26" font-weight="700" fill="#111" font-family="Archivo Black,Impact,sans-serif">${esc(CO[k].n)}</text></svg>`};
+/* production, warehouses, shipping (runs every day) */
+const _st2=stocks;
+stocks=function(){_st2();recalc();
+ const prod=S.fl.reduce((t,f)=>t+f.lv*2,0)*(1+.25*S.up.fb),cap=S.wh.length*100+20,room=Math.max(0,cap-S.ws);S.ws+=Math.min(prod,room);
+ if(prod>room&&prod>0&&Math.random()<.2)toast("Overproduction wasted! Build more warehouses.");
+ let sea=S.routes.filter(r=>r.m==="sea"&&routeOk(r)).length*10+3,air=S.routes.filter(r=>r.m==="air"&&routeOk(r)).length*25;
+ S.listings.forEach(l=>{if(l.stock<10&&S.ws>=1){let take=Math.min(10-l.stock,Math.floor(S.ws),sea+air);if(take<1)return;const ss=Math.min(take,sea);let aa=take-ss;if(aa*2>S.wallet)aa=Math.max(0,Math.floor(S.wallet/2));take=ss+aa;if(take<1)return;sea-=ss;air-=aa;S.wallet-=aa*2;S.ws-=take;l.stock+=take}});
+ S.buffs=S.buffs.filter(b=>--b.t>0);save()};
+/* pages */
+document.body.insertAdjacentHTML("beforeend",`<div class="ov" id="wm" style="z-index:18"><div class="in" style="max-width:1300px"><div style="display:flex;justify-content:space-between;align-items:center"><h2>🌍 World Map</h2><button class="lk" id="wmx">Close ✕</button></div><div id="wmb"></div></div></div><div class="ov" id="sp" style="z-index:18"><div class="in" style="max-width:1100px"><div style="display:flex;justify-content:space-between;align-items:center"><h2>📈 Stock Market</h2><button class="lk" id="spx">Close ✕</button></div><div id="spb"></div></div></div>`);
+$("wmb").append($("mapw"));$("spb").append($("stl"));
+$("wmx").onclick=()=>shut("wm");$("spx").onclick=()=>shut("sp");
+$("bMap").onclick=()=>{open("wm");mapUI()};$("bStk").onclick=()=>{open("sp");stkUI()};
+const cOpts2=()=>CT.slice().sort((a,b)=>a.n.localeCompare(b.n)).map(c=>`<option value="${c.id}">${esc(c.n)}</option>`).join("");
+let mapB6=false;
+function mapUI(){
+ if(!mapB6){mapB6=true;
+  $("mapw").innerHTML=`<div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(250px,1fr);gap:12px"><div><div style="display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap"><select id="mSel" aria-label="Country">${cOpts2()}</select><button class="mini" id="zi">Zoom +</button><button class="mini" id="zo">Zoom -</button><button class="mini" id="zr">Reset</button><button class="mini" id="mm">Colors: factories / market leaders</button></div>
+<svg id="msvg" viewBox="0 0 1000 500" width="100%" style="border-radius:8px;touch-action:none;cursor:grab;display:block"><defs><linearGradient id="oc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14405f"/><stop offset="1" stop-color="#2a7fb8"/></linearGradient></defs><rect width="1000" height="500" fill="url(#oc)"/>
+<g stroke="#fff" stroke-opacity=".08">${Array.from({length:11},(_,i)=>`<line x1="${(i+1)*83.3}" y1="0" x2="${(i+1)*83.3}" y2="500"/>`).join("")}${Array.from({length:5},(_,i)=>`<line x1="0" y1="${(i+1)*83.3}" x2="1000" y2="${(i+1)*83.3}"/>`).join("")}</g>
+<g stroke-linejoin="round">${CT.map(c=>c.d?`<path data-c="${c.id}" d="${c.d}"><title>${esc(c.n)}</title></path>`:`<circle data-c="${c.id}" cx="${c.cx}" cy="${c.cy}" r="3.2"><title>${esc(c.n)}</title></circle>`).join("")}</g><g id="mlay" pointer-events="none"></g></svg><div id="mleg" class="sm"></div></div><div id="minfo"></div></div>`;
+  CT.forEach(c=>{mEl[c.id]=$("msvg").querySelector(`[data-c="${c.id}"]`)});bindMap()}
+ recalc();
+ CT.forEach(c=>{const e=mEl[c.id];e.setAttribute("fill",mapFill(c.id));e.setAttribute("stroke",c.id===selC?"#fff":"#2f3b2b");e.setAttribute("stroke-width",c.id===selC?1.8:.3)});
+ $("mSel").value=selC;
+ const mk=[];
+ S.routes.filter(routeOk).forEach(r=>{const A=cc(r.a),B=cc(r.b),mx=(A.cx+B.cx)/2,my=(A.cy+B.cy)/2-dist(A,B)*.18;mk.push(`<path d="M${A.cx} ${A.cy}Q${mx} ${my} ${B.cx} ${B.cy}" fill="none" stroke="${r.m==="air"?"#ff6b5e":"#9be7ff"}" stroke-width="1.3"${r.m==="air"?' stroke-dasharray="2 3"':""}/>`+(r.m==="air"?`<text x="${(A.cx+2*mx+B.cx)/4}" y="${(A.cy+2*my+B.cy)/4}" font-size="9" text-anchor="middle">✈️</text>`:""))});
+ CT.forEach(c=>{const n=nF(c.id),w=S.wh.filter(x=>x.c===c.id).length;if(S.owned[c.id])mk.push(`<text x="${c.cx-9}" y="${c.cy}" font-size="9" text-anchor="middle">👑</text>`);if(n)mk.push(`<text x="${c.cx}" y="${c.cy}" font-size="11" text-anchor="middle">🏭</text><text x="${c.cx}" y="${c.cy+9}" font-size="5.5" text-anchor="middle" fill="#fff" stroke="#000" stroke-width=".3">${n}x</text>`);if(w)mk.push(`<text x="${c.cx+9}" y="${c.cy}" font-size="9" text-anchor="middle">📦</text>`)});
+ $("mlay").innerHTML=mk.join("");
+ $("mleg").innerHTML=mapMode?`Market leaders: <span style="color:#111">■</span> You · ${Object.keys(CO).map((k,i)=>`<span style="color:${COL[i]}">■</span> ${CO[k].n}`).join(" · ")}`:"Gray to red = your factory power · 🏭 factories · 📦 warehouses · blue lines sea routes · dashed red lines air routes · drag to pan, scroll to zoom";
+ const c=cc(selC),fs=S.fl.filter(x=>x.c===selC),w=S.wh.filter(x=>x.c===selC).length,lb=S.lob[selC]||0,rt=S.rt[selC]||0,tx=S.fac[selC]>0?0:Math.max(0,c.tax-3*lb),cap=capF(c),prod=S.fl.reduce((t,f)=>t+f.lv*2,0)*(1+.25*S.up.fb);
+ const hq=Object.keys(CO).filter(k=>CO[k].hq===selC).map(k=>CO[k].n).join(", ")||"none",dest=CT.filter(x=>x.id!==selC&&hasInf(x.id));
+ $("minfo").innerHTML=`<div class="box"><h3>${esc(c.n)} · ${c.reg}</h3><div class="sm">Import tax ${tx}%${S.fac[selC]>0?" (waived)":""} · market ${Math.round(c.dm/WS*1000)/10}% of world demand · favorability ${S.fav[selC]||0} · rivals' tax here +${rt}%${S.blk[selC]?" · rival factories BLOCKED":""}</div><div class="sm">Top seller: ${esc(leaderOf(selC))} · HQs: ${esc(hq)}</div></div>
+<div class="box"><h3>Factories ${fs.length}/${cap}</h3>${fs.map(x=>`<div class="row"><span class="n">Factory Lv ${x.lv}/4</span>${x.lv<4?`<button class="mini" data-fu="${x.id}">Upgrade (${money(uCost(x))})</button>`:"<b>MAX</b>"}</div>`).join("")}${fs.length<cap?`<button class="mini" data-fa="1">Build factory (${money(fCost(c))})</button>`:'<div class="sm">No free slots. Better favorability here unlocks more.</div>'}<div class="sm">Slots depend on the country's size and how much it likes you. Building costs depend on its economy.</div></div>
+<div class="box"><h3>Warehouses ${w}</h3><button class="mini" data-wa="1">Build warehouse (${money(wCost(c))})</button><div class="sm">Each stores 100 units of overproduction.</div></div>
+<div class="box"><h3>Shipping from here</h3>${dest.length?`<select id="rTo" style="width:100%;padding:6px">${dest.map(x=>`<option value="${x.id}">${esc(x.n)} (sea ${money(rCost(c,x,"sea"))} / air ${money(rCost(c,x,"air"))})</option>`).join("")}</select><button class="mini" data-ra="sea">Build sea route</button><button class="mini" data-ra="air">Build air route (expensive)</button>`:'<div class="sm">Build a factory or warehouse in two countries to link them.</div>'}</div>
+<div class="box"><h3>Lobbying</h3><button class="mini" data-lx="1">Cut my import tax (${money(Math.round(150*econ(c)*(lb+1)))}) Lv ${lb}/5</button><button class="mini" data-lr="1">Raise rivals' tax +4% (${money(Math.round(120*econ(c)*(rt/4+1)))})</button><button class="mini" data-lk="1">Block rival factories (${money(Math.round(400*econ(c)))})</button><div class="sm">Higher rival tax and blocked factories shrink rivals' share of this country.</div></div>
+<div class="box"><h3>Ownership</h3>${S.owned[selC]?"<b>You own "+esc(c.n)+".</b> Factories are free here, rivals cannot sell here, and nobody can sue you over a monopoly.":`<button class="mini" data-bc="1">Buy this country (${money(Math.round(250000*econ(c)))})</button>`}</div><div class="box"><h3>Supply chain</h3><div class="sm">Production ${prod.toFixed(1)}/day · warehouse stock ${Math.floor(S.ws)}/${S.wh.length*100+20} · sea routes ${S.routes.filter(r=>r.m==="sea"&&routeOk(r)).length} · air routes ${S.routes.filter(r=>r.m==="air"&&routeOk(r)).length} (planes cost $2 per unit)</div><div class="sm">Factories make goods, warehouses store extra, routes carry goods to your products. Better factories restock you faster.</div></div>`}
+$("mapw").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset,c=cc(selC),pay=k=>{if(k>S.wallet){toast("That costs "+money(k));return 0}S.wallet-=k;return 1};
+ if(d.fa&&nF(selC)<capF(c)&&pay(fCost(c))){S.fl.push({id:S.uid++,c:selC,lv:1});recalc();toast("Factory built in "+c.n)}
+ if(d.fu){const f=S.fl.find(x=>x.id==d.fu);if(f&&f.lv<4&&pay(uCost(f))){f.lv++;recalc()}}
+ if(d.wa&&pay(wCost(c)))S.wh.push({id:S.uid++,c:selC});
+ if(d.ra){const t=$("rTo")&&$("rTo").value;if(!t)return;if(!hasInf(selC))return toast("Build a factory or warehouse here first.");if(pay(rCost(c,cc(t),d.ra))){S.routes.push({id:S.uid++,a:selC,b:t,m:d.ra});toast((d.ra==="air"?"Air":"Sea")+" route to "+cc(t).n+" built")}}
+ if(d.lx&&(S.lob[selC]||0)<5&&pay(Math.round(150*econ(c)*((S.lob[selC]||0)+1))))S.lob[selC]=(S.lob[selC]||0)+1;
+ if(d.lr&&(S.rt[selC]||0)<40&&pay(Math.round(120*econ(c)*((S.rt[selC]||0)/4+1)))){S.rt[selC]=(S.rt[selC]||0)+4;news("Your lobbyists raised rivals' import tax in "+c.n+" to "+S.rt[selC]+"%.")}
+ if(d.lk&&!S.blk[selC]&&pay(Math.round(400*econ(c)))){S.blk[selC]=1;news("Your lobbyists blocked rival factories in "+c.n+".")}
+ all()});
+
+/* v7 */
+S.owned=S.owned||{};S.store=S.store||{name:"Your Store",theme:"sun",hq:"US"};S.loan=S.loan||{bal:0,orig:0,d:0};S.board=S.board||{appr:50,log:[]};S.refunds=S.refunds||[];S.orders=S.orders||[];S.custMul=S.custMul||1;S.vis=S.vis||null;S.zoom=S.zoom||0;S.my=S.my||{px:50,h:[],bonus:1};S.cv=S.cv||{};S.mcd=S.mcd||0;S.up.mm=S.up.mm||0;
+{const i=UP.findIndex(u=>u[0]==="law");if(i>=0)UP.splice(i,1)}
+UP.push(["mm","Market Manipulation","Unlocks Pump and Dump buttons on every stock, including your own",[5000]]);
+Object.keys(CO).forEach(k=>CO[k].base*=60);
+if(!S.v7){S.v7=1;Object.keys(CO).forEach(k=>{S.px[k]=r2(S.px[k]*60);S.sh[k]=(S.sh[k]||[]).map(v=>v*60);S.cs[k].h=S.cs[k].h.map(v=>v*60)})}
+const NEWC={BIGL:["Big Luca Industries","IT",85,"Luca Bianchi"],GUSG:["Gus's Goods","US",40,"Gus Ortega"],VICT:["Victoria Co.","GB",60,"Victoria Hale"],EDS:["E.D's","US",33,"Edward Dunn"],FAIR:["Fair and Los","FR",48,"Marie Fair"],XVID:["Xvidia","US",150,"Jin Park"],SPCW:["Space W","US",95,"Wendy Space"],ROSA:["R.O.S.A","DE",70,"Rosa Klein"],NOVA:["Nova Foods","CA",38,"Nina Vega"],PPET:["Pixel Pets","JP",26,"Pia Tanaka"]};
+Object.keys(NEWC).forEach(k=>{const n=NEWC[k];CO[k]={n:n[0],hq:n[1],base:n[2]*60};CEO[k]=n[3];S.px[k]=S.px[k]||CO[k].base;S.cs[k]=S.cs[k]||{fac:1+Math.floor(Math.random()*3),cash:80,inv:100,like:k==="XVID"?95:60,h:[]};S.sh[k]=S.sh[k]||[]});
+COL.push("#a6cee3","#fb9a99","#b2df8a","#fdbf6f","#cab2d6","#6a3d9a","#ff7f00","#1f78b4","#33a02c","#e31a1c");
+const THEMES={sun:["linear-gradient(135deg,#fff3c4,#ffd166)","#222"],ocean:["linear-gradient(135deg,#d6f0ff,#7bc6ff)","#122"],forest:["linear-gradient(135deg,#dff5e1,#8fd19e)","#122"],night:["linear-gradient(135deg,#2b2f4a,#4a4e80)","#fff"]};
+/* cheats, court */
+const _os3=$("addr").onsubmit;
+$("addr").onsubmit=e=>{const n=$("aN").value.trim(),a=$("aS").value.trim();if(n==="BIBI"||a==="BIBI"){e.preventDefault();S.bibi=1;toast("BIBI: 100% favorability and 5 stars forever!");all();return}_os3(e)};
+let courting=false;
+function court(fine,why){if(courting)return;courting=true;fine=fine||10000;S.wallet-=fine;const o=document.createElement("div");o.style.cssText="position:fixed;inset:0;z-index:200;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;text-align:center;font-family:Georgia,serif;padding:20px";document.body.appendChild(o);
+ const L=["⚖️ ORDER IN THE COURT",why||"Cheap-a-zon v. You: buying over 25 of one negative-priced item.","The jury finds you... GUILTY.","You are fined "+money(fine)+"."];let i=0;
+ const t=setInterval(()=>{if(i<L.length)o.insertAdjacentHTML("beforeend",`<div style="font-size:1.4rem">${L[i++]}</div>`);else{clearInterval(t);o.insertAdjacentHTML("beforeend",'<button class="go" style="width:160px">Leave court</button>');o.querySelector("button").onclick=()=>{o.remove();courting=false;all()}}},1300)}
+/* ads */
+function scoreAd(cv){try{const g=cv.getContext("2d").getImageData(0,0,300,150).data;let n=0,red=0,dark=0;const B=new Set();for(let i=0;i<g.length;i+=4){const R=g[i],G=g[i+1],K=g[i+2];if(R<245||G<245||K<245){n++;B.add((R>>6)+","+(G>>6)+","+(K>>6));if(R>150&&G<100&&K<100)red++;if(R+G+K<120)dark++}}return{cov:n/45000,hues:B.size,red:red/Math.max(1,n),dark:dark/Math.max(1,n)}}catch(x){return{cov:.1,hues:3,red:0,dark:0}}}
+const adCost=cid=>r2(30+cc(cid).dm*12);
+function adsUI(){const T=$("tb-ads");if(!S.listings.length){T.innerHTML='<p class="sm">List a product first, then design ads for it.</p>';return}
+ T.innerHTML=`<p class="sm">What you draw matters: colorful, balanced drawings work best. Blank, messy, all-dark or all-black ads flop, and aggressive red ads can backfire and hurt the product's rating. Ads matching a local trend get a bonus.</p><div id="adPad"></div><div class="two" style="margin-top:8px"><label class="f">Product<select id="adL">${S.listings.map(l=>`<option value="${l.id}">${esc(l.n)}</option>`).join("")}</select></label><label class="f">Country<select id="adC">${cOpts2()}</select></label></div><button class="go" id="adGo" data-ar2="1"></button>
+<h3 style="margin-top:14px">Running ads (${S.ads.length})</h3>${S.ads.map((a,i)=>{const l=S.listings.find(x=>x.id===a.lid);return `<div class="box"><div style="display:flex;gap:10px;align-items:center">${a.img?`<img src="${a.img}" alt="Ad" style="width:90px;border-radius:6px">`:""}<div class="sm"><b>${l?esc(l.n):"(removed)"}</b> in ${esc(cc(a.cid).n)}<br>${a.t} days left · boost x${a.boost.toFixed(2)}${a.note?"<br>"+esc(a.note):""}</div></div><button class="mini" data-ad="ext:${i}">Extend +10 days (${money(r2(adCost(a.cid)*.4))})</button><button class="mini" data-ad="mov:${i}">Move to selected country (${money(25)})</button><button class="mini" data-ad="stop:${i}">Stop</button></div>`}).join("")||'<p class="sm">No ads running.</p>'}`;
+ adCv=pad($("adPad"));const upd=()=>{$("adGo").textContent="Run ad in "+cc($("adC").value).n+" — costs "+money(adCost($("adC").value))};$("adC").onchange=upd;upd()}
+$("msb").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.ar2){const l=S.listings.find(x=>x.id==$("adL").value),cid=$("adC").value,ct=cc(cid),cost=adCost(cid);if(cost>S.wallet)return toast("This ad costs "+money(cost));S.wallet-=cost;
+  const s=scoreAd(adCv);let q=1.8,note="";
+  if(s.cov<.04){q=.8;note="Blank and lazy."}else if(s.cov>.5){q=.8;note="A messy wall of ink."}else{if(s.hues<2){q*=.8;note="Dull, one color."}if(s.hues>=4){q*=1.2;note="Colorful and eye-catching."}if(s.dark>.5){q*=.7;note="Too gloomy."}if(s.red>.3){q*=1.15;note=(note+" Aggressive red grabs attention.").trim()}}
+  const tr=S.trend[cid]&&S.trend[cid].cat===l.g&&S.trend[cid].until>S.day;let boost=q*(1+.3*S.up.ua);if(tr){boost*=1.5;note+=" Matches a local trend!"}
+  let img="";try{img=adCv.toDataURL("image/jpeg",.5)}catch(x){}
+  S.ads.push({lid:l.id,cid,t:20,boost,img,note});S.fav[cid]=Math.max(-50,Math.min(50,(S.fav[cid]||0)-(q<1?12:2)));
+  const back=Math.random()<(.1+(s.red>.3?.25:0)+(q<1?.2:0));if(back){l.r=Math.max(1,(l.r||5)-.4);news("Backlash! Critics say your ad for "+l.n+" misrepresents it.","q")}
+  toast((q<1?"Flop: ":"Ad running: ")+note+(back?" It also hurt the product's rating.":""));all();adsUI()}
+ if(d.ad){const[a,i]=d.ad.split(":"),ad=S.ads[+i];if(!ad)return;if(a==="stop")S.ads.splice(+i,1);
+  if(a==="ext"){const c=r2(adCost(ad.cid)*.4);if(c>S.wallet)return toast("Costs "+money(c));S.wallet-=c;ad.t+=10}
+  if(a==="mov"){if(25>S.wallet)return toast("Costs $25.");S.wallet-=25;ad.cid=$("adC").value}all();adsUI()}
+ if(d.pg==="cfg"){S.store={name:$("stN").value.trim()||"Your Store",theme:$("stT").value,hq:$("stH").value};toast("Store settings saved");all()}
+ if(d.rf){const[a,id]=d.rf.split(":"),r=S.refunds.find(x=>x.id==id);if(!r)return;const l=S.listings.find(x=>x.id===r.lid);
+  if(a==="ok"){S.wallet-=r.amt;if(l)l.r=Math.max(1,(l.r||5)-.15)}else if(l)l.r=Math.max(1,(l.r||5)-.1);S.refunds=S.refunds.filter(x=>x!==r);all();refUI()}
+ if(d.oa){const[a,id]=d.oa.split(":"),o=S.orders.find(x=>x.id==id);if(!o)return;const l=S.listings.find(x=>x.id===o.lid);
+  if(a==="ok"){if(!l||l.stock<o.q)return toast("Not enough stock to fill this order.");l.stock-=o.q;l.sold+=o.q;l.rec=(l.rec||0)+o.q;const v=r2(o.q*o.u);S.wallet+=v;l.earned+=v;toast("Order filled: "+money(v)+". Your product gained recognition.")}
+  S.orders=S.orders.filter(x=>x!==o);all();ordUI()}
+ if(d.bn){if(S.loan.bal>0)return toast("Pay back your current loan first.");const a=Math.min(100000,Math.max(100,+$("lnA").value||0));S.wallet+=a;S.loan={bal:a,orig:a,d:S.day};toast("Loan approved: "+money(a)+" at 3% a year.");all();loanUI()}
+ if(d.lp){const a=d.lp==="all"?S.loan.bal:Math.min(S.loan.bal,+$("lnP").value||0);if(a<=0)return;if(a>S.wallet)return toast("Not enough in your wallet.");S.wallet-=a;S.loan.bal=r2(S.loan.bal-a);if(S.loan.bal<=0)S.loan={bal:0,orig:0,d:0};all();loanUI()}
+ if(d.bd){const B=S.board,say=(w,t)=>{B.log.unshift(w+": "+t);if(B.log.length>8)B.log.pop()},g=S.h.money,up=g.length>10&&g[g.length-1]>g[g.length-10];
+  if(d.bd==="rep"){B.appr=Math.max(0,Math.min(100,B.appr+(up?8:-8)));say("Chair Holt",up?"Strong numbers. The board is pleased.":"These numbers are disappointing.")}
+  if(d.bd==="fund"){const x=Math.min(100000,Math.round(Math.max(1000,(S.h.money[S.h.money.length-1]||0)*.1)));if(B.appr>=60){S.wallet+=x;B.appr-=5;say("CFO Anand","Approved. "+money(x)+" is yours, but we expect results.")}else say("CFO Anand","Denied. The board does not trust you enough yet.")}
+  if(d.bd==="div"){if(1000>S.wallet)return toast("A dividend costs $1,000.");S.wallet-=1000;B.appr=Math.min(100,B.appr+10);say("Investor Brooks","Dividends keep investors smiling.")}
+  if(d.bd==="calm"){if(B.cd===S.day)return toast("Try again tomorrow.");B.cd=S.day;B.appr=Math.min(100,B.appr+4);S.my.bonus=(S.my.bonus||1)*1.04;say("Investor Brooks","Thanks for the reassurance. Shares tick up.")}
+  all();boardUI()}});
+function refUI(){$("tb-ref").innerHTML=`<p class="sm">Customers want their money back. If you do nothing for 60 seconds you lose a LOT of reputation. Allowing a refund costs a little reputation too.</p>`+(S.refunds.map(r=>`<div class="box"><b>${esc(r.n)}</b> · refund ${money(r.amt)} · time left <b data-cd="${r.id}">${Math.max(0,60-Math.round((Date.now()-r.t0)/1000))}s</b><br><button class="mini" data-rf="ok:${r.id}">Allow refund</button><button class="mini" data-rf="no:${r.id}">Deny</button></div>`).join("")||'<p class="sm">No refund requests.</p>')}
+function ordUI(){$("tb-ord").innerHTML=`<p class="sm">Companies place bulk orders for your products and pay a premium. Filling orders makes your product more recognized, so it sells more.</p>`+(S.orders.map(o=>{const l=S.listings.find(x=>x.id===o.lid);return `<div class="box"><b>${esc(CO[o.k].n)}</b> wants ${o.q}x ${l?esc(l.n):"?"} at ${money(o.u)} each (${money(r2(o.q*o.u))}) · expires ${dayStr(o.t)}<br><button class="mini" data-oa="ok:${o.id}">Fill order</button><button class="mini" data-oa="no:${o.id}">Decline</button></div>`}).join("")||'<p class="sm">No orders right now.</p>')}
+function loanUI(){const L=S.loan;$("tb-loan").innerHTML=`<p class="sm">The bank lends up to $100,000 at 3% a year. Every month you automatically pay the interest plus 5% of the loan. You can't borrow again until it is paid back.</p><div class="box"><div>Balance: <b>${money(L.bal)}</b>${L.bal?` · next payment ${dayStr(L.d+30)}`:""}</div>${L.bal?`<label class="f">Repay amount<input id="lnP" type="number" min="1" value="1000"></label><button class="mini" data-lp="x">Repay</button><button class="mini" data-lp="all">Repay all (${money(L.bal)})</button>`:`<label class="f">Borrow ($100 to $100,000)<input id="lnA" type="number" min="100" max="100000" value="10000"></label><button class="go" data-bn="1" style="width:auto;padding:10px 16px">Take loan</button>`}</div>`}
+function boardUI(){const B=S.board;$("tb-brd").innerHTML=`<p class="sm">Meet your board and investors. Their approval affects your own stock price.</p><div class="box"><h3>Board approval: ${B.appr}%</h3><div style="height:8px;background:var(--ln);border-radius:4px"><div style="height:8px;width:${B.appr}%;background:var(--grn);border-radius:4px"></div></div><p class="sm">Your stock: ${money(S.my.px)}</p><button class="mini" data-bd="rep">Present quarterly report</button><button class="mini" data-bd="fund">Ask for funding</button><button class="mini" data-bd="div">Pay dividend ($1,000)</button><button class="mini" data-bd="calm">Reassure investors</button></div><div class="box">${B.log.map(l=>`<div class="sm">${esc(l)}</div>`).join("")||'<div class="sm">The board is waiting to hear from you.</div>'}</div>`}
+function pgUI(){$("tb-pg").innerHTML=`<p class="sm">Customize your store. No import tax in your headquarters country.</p><div class="box"><label class="f">Store name<input id="stN" maxlength="30" value="${esc(S.store.name)}"></label><label class="f">Theme<select id="stT">${Object.keys(THEMES).map(t=>`<option ${t===S.store.theme?"selected":""}>${t}</option>`).join("")}</select></label><label class="f">Headquarters<select id="stH">${cOpts2()}</select></label><button class="go" data-pg="cfg" style="width:auto;padding:10px 16px">Save store settings</button></div><p class="sm">Draw a banner. Products higher on your page sell better.</p><div id="pgPad"></div><button class="go" data-pg="save" style="margin-top:8px;width:auto;padding:10px 16px">Save banner</button> <button class="lk" data-pg="view">View my store page</button>`;$("stH").value=S.store.hq;pgCv=pad($("pgPad"))}
+function revBox(l){const R=S.rev.filter(r=>r.lid===l.id).slice(0,8);return `<div class="box"><h3>Reviews of this product</h3>${R.map(r=>`<div class="sm">${"★".repeat(r.st)}${"☆".repeat(5-r.st)} ${esc(r.t)} · ${dayStr(r.d)}</div>`).join("")||'<div class="sm">No reviews yet.</div>'}</div>`}
+/* My Shop tabs */
+[["ord","Orders"],["ref","Refunds"],["loan","Bank"],["brd","Board"]].forEach(t=>{TABS.push(t);$("mst").insertAdjacentHTML("beforeend",`<button class="chip" data-t="${t[0]}" style="color:var(--ink);border-color:var(--ink)">${t[1]}</button>`);$("msb").insertAdjacentHTML("beforeend",`<div id="tb-${t[0]}" style="display:none"></div>`)});
+/* stocks page */
+function lchart(keys,get){const D=keys.map(k=>({k,a:get(k)})).filter(d=>d.a.length>1);if(!D.length)return'<div class="sm">Collecting data... let a few days pass.</div>';
+ const n=Math.max(...D.map(d=>d.a.length)),len=S.zoom?Math.min(n,S.zoom):n;let mn=1e18,mx=0;D.forEach(d=>d.a.slice(-len).forEach(v=>{if(v>0){mn=Math.min(mn,v);mx=Math.max(mx,v)}}));
+ const lo=mn*.9,hi=mx*1.05,W=640,H=230,L=52,B=20,Y=v=>H-B-(Math.max(v,lo)-lo)/((hi-lo)||1)*(H-B-8);let g="";
+ for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4,y=Y(v);g+=`<line x1="${L}" x2="${W}" y1="${y}" y2="${y}" stroke="currentColor" stroke-opacity=".12"/><text x="${L-4}" y="${y+3}" font-size="9" text-anchor="end" fill="currentColor" opacity=".7">${v>=1e6?(v/1e6).toFixed(1)+"M":v>=1e3?(v/1e3).toFixed(1)+"k":v.toFixed(0)}</text>`}
+ for(let i=0;i<=3;i++){g+=`<text x="${L+(W-L-6)*i/3}" y="${H-5}" font-size="9" text-anchor="${i===0?"start":i===3?"end":"middle"}" fill="currentColor" opacity=".7">${dayStr(S.day-len+Math.round(len*i/3))}</text>`}
+ return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="background:var(--sf);border-radius:8px;color:var(--ink)">${g}${D.map(d=>{const a=d.a.slice(-len),off=len-a.length;return `<polyline fill="none" stroke="${d.k==="YOU"?"#ff9900":COL[Object.keys(CO).indexOf(d.k)]||"#888"}" stroke-width="${d.k==="YOU"?1.5:.7}" stroke-linejoin="round" points="${a.map((v,j)=>(L+(off+j)/(len-1)*(W-L-6)).toFixed(1)+","+Y(v).toFixed(1)).join(" ")}"/>`}).join("")}</svg>`}
+function stkUI(){const ks=Object.keys(CO),A=[...ks,"YOU"],vis=k=>!S.vis||S.vis.includes(k),sel=A.filter(vis),zm=S.zoom||0;
+ const legend=`<button class="mini" data-tga="1">All</button><button class="mini" data-tga="0">None</button>`+A.map((k,i)=>`<button class="mini" data-tg="${k}" style="border-color:${k==="YOU"?"#ff9900":COL[i]};opacity:${vis(k)?1:.35}">${k}</button>`).join("");
+ const zb=[[30,"30 days"],[100,"100 days"],[0,"All time"]].map(z=>`<button class="mini" data-z="${z[0]}" style="${zm===z[0]?"font-weight:700;background:#ffd81455":""}">${z[1]}</button>`).join("");
+ const hold=ks.filter(k=>S.hold[k]).map(k=>{const f=S.hold[k]/SH;return `${CO[k].n}: ${S.hold[k]} shares (${Math.round(f*100)}%)${S.own[k]?" · OWNED":f>.5?" · passive income":f>.3?" · influence":""}`}).join("<br>")||"You own no shares yet.";
+ const mp=S.my.px,pv=S.my.h[S.my.h.length-2]||mp,ch=(mp-pv)/pv*100,st=(mp/(S.my.h[0]||mp)-1)*100,mc=Math.round(mp*SH*.02);
+ $("stl").innerHTML=`<div class="box"><h3>Stock price (since the game began)</h3>${lchart(sel,k=>k==="YOU"?S.my.h:S.sh[k]||[])}<div style="margin:6px 0">${zb}</div><div>${legend}</div><div class="sm">Tap a ticker to show or hide it. The orange line is your own company.</div></div><div class="box"><h3>Company value</h3>${lchart(sel,k=>S.cv[k]||[])}<div class="sm">Cash plus factories plus market value.</div></div>
+<div class="box" style="border:2px solid #ff9900"><h3>YOUR COMPANY (YOU) · ${money(mp)} <span style="color:${ch>=0?"var(--grn)":"var(--red)"}">${ch>=0?"▲":"▼"} ${Math.abs(ch).toFixed(1)}%</span></h3>${spark(S.my.h,"#ff9900")}<div class="sm">${st>=0?"Up":"Down"} ${Math.abs(st).toFixed(0)}% since the start · board approval ${S.board.appr}%</div>${S.up.mm?`<button class="mini" data-mp="YOU:up">Pump (${money(mc)})</button><button class="mini" data-mp="YOU:dn">Dump (${money(mc)})</button>`:""}</div><div class="box"><h3>Your shares</h3><div class="sm">${hold}</div><p class="sm">30%+ stops them copying you. 50%+ gives passive income. Buying out the rest merges the company into yours, products included.</p></div>`
+ +ks.map(k=>{const c=CO[k],s=S.cs[k],h=S.hold[k]||0,o=S.own[k],px=S.px[k],pv=s.h[s.h.length-2]||px,ch=(px-pv)/pv*100,low=s.inv<=25,cost=Math.round((SH-h)*px*1.25*(low?.7:1)*100)/100,mc=Math.round(px*SH*.02);
+ return `<div class="box"><h3 style="color:${COL[ks.indexOf(k)]}">${c.n} (${k})${o?" · YOU OWN IT":""}</h3><div>${money(px)} <b style="color:${ch>=0?"var(--grn)":"var(--red)"}">${ch>=0?"▲":"▼"} ${Math.abs(ch).toFixed(1)}%</b> · CEO ${CEO[k]} · HQ ${cc(c.hq).n} · you hold ${h}/${SH}</div>${spark(s.h,ch>=0?"#0b7a3b":"#d9261b")}<div class="sm">Factories ${s.fac} · revenue ${money(coRev(k))}/day · approval ${Math.round(s.like)}% · cash ${money(s.cash)} · inventory ${Math.round(s.inv)}%${low?" · LOW STOCK: buyout 30% off":""}${s.bad>0?" · IN TROUBLE":""}</div>`
+ +(o?'<div class="sm"><b>Merged with you.</b> Its money, income, products and factories are yours.</div>':`<button class="mini" data-b="${k}" data-n="1">Buy 1 (${money(px)})</button><button class="mini" data-b="${k}" data-n="10">Buy 10</button><button class="mini" data-sp="${k}:10">Sell 10</button><button class="mini" data-s="${k}">Sell all</button><button class="mini" data-o="${k}">Buy out (${money(cost)})</button><button class="mini" data-tw="${k}">Trade war ($500)</button>${S.up.mm?`<button class="mini" data-mp="${k}:up">Pump (${money(mc)})</button><button class="mini" data-mp="${k}:dn">Dump (${money(mc)})</button>`:""}`)+"</div>"}).join("")}
+$("stl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.tg){let v=S.vis||[...Object.keys(CO),"YOU"];v=v.includes(d.tg)?v.filter(x=>x!==d.tg):v.concat(d.tg);S.vis=v.length===Object.keys(CO).length+1?null:v;stkUI()}
+ if(d.tga!==undefined){S.vis=d.tga==="1"?null:[];stkUI()}
+ if(d.z!==undefined){S.zoom=+d.z;stkUI()}
+ if(d.mp){const[k,dr]=d.mp.split(":"),px=k==="YOU"?S.my.px:S.px[k],c=Math.round(px*SH*.02);if(c>S.wallet)return toast("That costs "+money(c));S.wallet-=c;const f=dr==="up"?1.15:.85;if(k==="YOU")S.my.bonus=(S.my.bonus||1)*f;else S.px[k]=r2(S.px[k]*f);news((k==="YOU"?"Your company":CO[k].n)+" stock "+(dr==="up"?"surged":"plunged")+" on market rumors.");all()}
+ if(d.tw)tradeWar(d.tw)});
+function tradeWar(k){if(500>S.wallet)return toast("A trade war costs $500.");S.wallet-=500;all();const o=document.createElement("div");o.style.cssText="position:fixed;inset:0;z-index:200;background:#120016;color:#fff;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;text-align:center;padding:20px";document.body.appendChild(o);
+ const keys=["A","S","D","F"],foe=Math.max(2,Math.min(9,Math.round(3+S.cs[k].like/25+S.cs[k].fac/6+Math.random()*2)));let r=0,sc=0,cur="",tm;
+ const next=()=>{if(r>=10)return end();r++;cur=pick(keys);o.innerHTML=`<h2>⚔️ TRADE WAR vs ${esc(CO[k].n)}</h2><div>Round ${r}/10 · Your score ${sc}</div><div style="font-size:5rem;font-weight:900">${cur}</div><div>${keys.map(x=>`<button class="go" data-k="${x}" style="width:60px;display:inline-block;margin:3px">${x}</button>`).join("")}</div><div class="sm">Press the key or tap it fast!</div>`;o.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>hit(b.dataset.k));clearTimeout(tm);tm=setTimeout(next,1300)};
+ const hit=x=>{if(!cur)return;if(x===cur)sc++;cur="";clearTimeout(tm);setTimeout(next,150)},kd=e=>hit(e.key.toUpperCase());document.addEventListener("keydown",kd);
+ const end=()=>{document.removeEventListener("keydown",kd);const win=sc>foe;
+  if(win){S.custMul=Math.min(3,S.custMul*1.3);S.cs[k].like=Math.max(5,S.cs[k].like-12);S.px[k]=r2(S.px[k]*.9);news("You won the trade war against "+CO[k].n+" and stole 30% of its customers!")}else{S.custMul=Math.max(.3,S.custMul*.7);S.px[k]=r2(S.px[k]*1.08);news("You lost the trade war to "+CO[k].n+" and lost 30% of your customers.")}
+  o.innerHTML=`<h2>${win?"🏆 VICTORY":"💥 DEFEAT"}</h2><div style="font-size:1.3rem">You scored ${sc}. ${esc(CO[k].n)} scored ${foe}.</div><div>${win?"You steal 30% of their customers!":"You lose 30% of your customers."}</div><button class="go" style="width:160px">Continue</button>`;o.querySelector("button").onclick=()=>{o.remove();all()}};next()}
+/* simulation additions */
+const _st3=stocks;
+stocks=function(){_st3();
+ if(S.bibi){CT.forEach(c=>S.fav[c.id]=100);S.listings.forEach(l=>l.r=5)}
+ const nw=S.wallet+Object.keys(CO).reduce((t,k)=>t+(S.hold[k]||0)*S.px[k],0);
+ S.my.bonus=1+((S.my.bonus||1)-1)*.9;S.my.px=r2(Math.max(5,(50+nw/40)*(.7+.006*S.board.appr))*S.my.bonus);S.my.h.push(S.my.px);if(S.my.h.length>1500)S.my.h.shift();
+ Object.keys(CO).forEach(k=>{const s=S.cs[k];(S.cv[k]=S.cv[k]||[]).push(Math.round(s.cash+s.fac*40000+S.px[k]*SH*.3));if(S.cv[k].length>1500)S.cv[k].shift()});(S.cv.YOU=S.cv.YOU||[]).push(Math.max(1,Math.round(nw)));if(S.cv.YOU.length>1500)S.cv.YOU.shift();
+ if(S.loan.bal>0&&S.day-S.loan.d>=30){S.loan.d=S.day;const i=r2(S.loan.bal*.03/12),p=r2(Math.min(S.loan.bal,S.loan.orig*.05));S.wallet-=i+p;S.loan.bal=r2(S.loan.bal-p);toast("Loan payment: "+money(i+p));if(S.loan.bal<=0)S.loan={bal:0,orig:0,d:0}}
+ S.rev.forEach(r=>{if(r.ref&&!r.rq){r.rq=1;S.refunds.push({id:S.uid++,lid:r.lid,n:r.n,amt:r.ref,t0:Date.now()});r.ref=0;toast("Refund request! Answer within 60 seconds.")}});
+ if(S.listings.length&&Math.random()<.07){const l=pick(S.listings),ks=Object.keys(CO).filter(x=>!S.own[x]);if(l.p>0&&ks.length){const k=pick(ks),q=3+Math.floor(Math.random()*8);S.orders.push({id:S.uid++,k,lid:l.id,q,u:r2(l.p*1.25),t:S.day+10});news(CO[k].n+" wants "+q+"x "+l.n+" in bulk.")}}
+ S.orders=S.orders.filter(o=>o.t>=S.day);
+ if(MONO()&&!Object.keys(S.owned).length&&++S.mcd>=8){S.mcd=0;if(Math.random()<.5)court(Math.round(20000+Math.max(0,S.wallet)*.08),"Politicians v. You: operating an illegal monopoly.")}
+ save()};
+setInterval(()=>{const now=Date.now();let ch=0;S.refunds=S.refunds.filter(r=>{if(now-r.t0>60000){const l=S.listings.find(x=>x.id===r.lid);if(l)l.r=Math.max(1,(l.r||5)-1);CT.forEach(c=>S.fav[c.id]=Math.max(-50,(S.fav[c.id]||0)-10));news("You ignored a refund request! Your reputation crashed.");ch=1;return false}return true});
+ document.querySelectorAll("[data-cd]").forEach(el=>{const r=S.refunds.find(x=>x.id==el.dataset.cd);if(r)el.textContent=Math.max(0,60-Math.round((now-r.t0)/1000))+"s"});if(ch){all();if(curT==="ref")refUI()}},1000);
+/* more item actions */
+$("itmb").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||b.dataset.a!=="whole")return;const i=find(itemId);if(!i)return;const c=r2(i.p*8);if(i.p<=0||c>S.wallet)return toast("Wholesale costs "+money(c));S.wallet-=c;S.ws=Math.min(S.wh.length*100+20,S.ws+10);if(i.co&&S.cs[i.co])S.cs[i.co].cash+=c;toast("10 units added to your warehouse stock.");all()});
+$("mapw").addEventListener("click",e=>{const b=e.target.closest("[data-bc]");if(!b)return;const c=cc(selC),k=Math.round(250000*econ(c));if(S.owned[selC])return;if(k>S.wallet)return toast("Buying "+c.n+" costs "+money(k));S.wallet-=k;S.owned[selC]=1;news("You bought the country of "+c.n+"! Factories there are free and rivals are shut out.");all()});
+
+/* v8: 10 trade-war mini games */
+const rnd=n=>Math.floor(Math.random()*n);
+const GAMES=[
+{n:"Key Storm",r:"A letter appears. Press that key (or tap it) within 1.3 seconds. 10 rounds.",run(h,done){const K=["A","S","D","F"];let r=0,sc=0,cur="",tm;const kd=e=>hit(e.key.toUpperCase());document.addEventListener("keydown",kd);
+ const fin=()=>{document.removeEventListener("keydown",kd);done(sc*10)};
+ const next=()=>{if(r>=10)return fin();r++;cur=pick(K);h.innerHTML=`<div>Round ${r}/10 · ${sc}</div><div style="font-size:5rem;font-weight:900">${cur}</div>${K.map(x=>`<button class="go" data-k="${x}" style="width:60px;display:inline-block;margin:3px">${x}</button>`).join("")}`;h.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>hit(b.dataset.k));clearTimeout(tm);tm=setTimeout(next,1300)};
+ const hit=x=>{if(!cur)return;if(x===cur)sc++;cur="";clearTimeout(tm);setTimeout(next,150)};next()}},
+{n:"Simon Memory",r:"Watch the colors flash, then repeat the pattern. It grows each round, up to 8. One mistake ends it.",run(h,done){const C=["#e6194b","#3cb44b","#4363d8","#ffd814"];let seq=[],step=0,lvl=0,lock=1;
+ h.innerHTML=`<div id="sm">Watch...</div><div style="display:grid;grid-template-columns:repeat(2,90px);gap:8px;justify-content:center">${C.map((c,i)=>`<button data-c="${i}" style="height:90px;border:0;border-radius:12px;background:${c};opacity:.55"></button>`).join("")}</div>`;
+ const B=h.querySelectorAll("[data-c]"),flash=i=>{B[i].style.opacity=1;setTimeout(()=>B[i].style.opacity=.55,350)};
+ const round=()=>{if(lvl>=8)return done(100);lvl++;seq.push(rnd(4));step=0;lock=1;$("sm").textContent="Watch... ("+lvl+"/8)";seq.forEach((s,i)=>setTimeout(()=>flash(s),600+i*600));setTimeout(()=>{lock=0;$("sm").textContent="Your turn!"},600+seq.length*600)};
+ B.forEach(b=>b.onclick=()=>{if(lock)return;const i=+b.dataset.c;flash(i);if(i!==seq[step]){lock=1;return done((lvl-1)/8*100)}if(++step===seq.length){lock=1;setTimeout(round,600)}});round()}},
+{n:"Math Sprint",r:"Answer 10 quick math questions. You get 6 seconds for each.",run(h,done){let r=0,sc=0,tm;const next=()=>{if(r>=10)return done(sc*10);r++;const a=2+rnd(12),b=2+rnd(12),op=pick(["+","-","×"]),ans=op==="+"?a+b:op==="-"?a-b:a*b,S2=new Set([ans]);while(S2.size<4)S2.add(ans+rnd(11)-5||ans+7);const O=[...S2].sort(()=>Math.random()-.5);
+ h.innerHTML=`<div>Question ${r}/10 · ${sc}</div><div style="font-size:3rem;font-weight:900">${a} ${op} ${b} = ?</div>${O.map(x=>`<button class="go" data-a="${x}" style="width:90px;display:inline-block;margin:4px">${x}</button>`).join("")}`;
+ h.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{clearTimeout(tm);if(+b.dataset.a===ans)sc++;next()});clearTimeout(tm);tm=setTimeout(next,6000)};next()}},
+{n:"Whack-a-Mole",r:"Moles pop up for under a second. Tap them! 15 moles.",run(h,done){let n=0,hit=0,cur=-1;h.innerHTML=`<div id="wk">Hits: 0</div><div style="display:grid;grid-template-columns:repeat(3,80px);gap:8px;justify-content:center">${Array.from({length:9},(_,i)=>`<button data-m="${i}" style="height:80px;border:0;border-radius:50%;background:#5b3b1c;font-size:2rem"></button>`).join("")}</div>`;
+ const B=h.querySelectorAll("[data-m]");B.forEach(b=>b.onclick=()=>{if(+b.dataset.m===cur){hit++;cur=-1;b.textContent="💥";$("wk").textContent="Hits: "+hit}});
+ const pop=()=>{B.forEach(b=>b.textContent="");if(n>=15)return done(hit/15*100);n++;cur=rnd(9);B[cur].textContent="🐹";setTimeout(()=>{cur=-1;pop()},800)};pop()}},
+{n:"Reflex Test",r:"Wait for the box to turn green, then tap as fast as you can. 5 rounds. Under 250 ms is perfect.",run(h,done){let r=0,tot=0,t0=0,ready=0,tm;h.innerHTML=`<div id="rf">Round 1/5</div><button id="rb" style="width:220px;height:140px;border:0;border-radius:16px;background:#c21d12;color:#fff;font-size:1.2rem">Wait...</button>`;const B=$("rb");
+ const start=()=>{if(r>=5)return done(tot/5);r++;ready=0;B.disabled=false;B.style.background="#c21d12";B.textContent="Wait...";$("rf").textContent="Round "+r+"/5";tm=setTimeout(()=>{ready=1;t0=Date.now();B.style.background="#1faa4b";B.textContent="TAP!"},1000+rnd(2500))};
+ B.onclick=()=>{B.disabled=true;if(!ready){clearTimeout(tm);B.textContent="Too early!";setTimeout(start,700);return}const ms=Date.now()-t0;tot+=Math.max(0,Math.min(100,100-(ms-250)/6));ready=0;B.textContent=ms+" ms";setTimeout(start,700)};start()}},
+{n:"Odd One Out",r:"One emoji in the grid is different. Find it. 10 rounds, 5 seconds each.",run(h,done){const E=[["🍎","🍏"],["😀","😃"],["🐶","🐕"],["🌕","🌝"],["⭐","🌟"],["🔴","🟠"]];let r=0,sc=0,tm;const next=()=>{if(r>=10)return done(sc*10);r++;const[a,b]=pick(E),o=rnd(25);
+ h.innerHTML=`<div>Round ${r}/10 · ${sc}</div><div style="display:grid;grid-template-columns:repeat(5,52px);gap:4px;justify-content:center">${Array.from({length:25},(_,i)=>`<button data-o="${i}" style="height:52px;font-size:1.6rem;border:0;border-radius:8px;background:#ffffff22">${i===o?b:a}</button>`).join("")}</div>`;
+ h.querySelectorAll("[data-o]").forEach(x=>x.onclick=()=>{clearTimeout(tm);if(+x.dataset.o===o)sc++;next()});clearTimeout(tm);tm=setTimeout(next,5000)};next()}},
+{n:"Word Scramble",r:"Unscramble 5 business words. Type each answer and press Enter. You have 60 seconds in total.",run(h,done){const L=["MARKET","PROFIT","FACTORY","LAWYER","STOCKS","SHIPPING","REVIEW","BUYOUT","TARIFF","BRAND","SALES","CLONE"].sort(()=>Math.random()-.5).slice(0,5);let r=0,sc=0;const tm=setTimeout(()=>done(sc*20),60000);
+ const next=()=>{if(r>=5){clearTimeout(tm);return done(sc*20)}const w=L[r++];let s=w.split("").sort(()=>Math.random()-.5).join("");if(s===w)s=w.split("").reverse().join("");
+ h.innerHTML=`<div>Word ${r}/5 · ${sc}</div><div style="font-size:2.6rem;letter-spacing:6px;font-weight:900">${s}</div><input id="ws" autocomplete="off" style="padding:10px;border-radius:8px;border:0;text-align:center;text-transform:uppercase"><br><button class="go" id="wb" style="width:120px;margin-top:8px">Submit</button>`;
+ const sub=()=>{if($("ws").value.trim().toUpperCase()===w)sc++;next()};$("wb").onclick=sub;$("ws").onkeydown=e=>{if(e.key==="Enter")sub()};$("ws").focus()};next()}},
+{n:"Number Memory",r:"A number flashes for 2 seconds. Type it from memory. 5 rounds, getting longer.",run(h,done){let r=0,sc=0;const next=()=>{if(r>=5)return done(sc*20);r++;const n=String(Math.pow(10,r+1)+Math.floor(Math.random()*9*Math.pow(10,r+1)));
+ h.innerHTML=`<div>Round ${r}/5 · ${sc}</div><div style="font-size:3rem;font-weight:900;letter-spacing:4px">${n}</div>`;
+ setTimeout(()=>{h.innerHTML=`<div>What was the number?</div><input id="nm" inputmode="numeric" autocomplete="off" style="padding:10px;border-radius:8px;border:0;text-align:center"><br><button class="go" id="nb" style="width:120px;margin-top:8px">Submit</button>`;const sub=()=>{if($("nm").value.trim()===n)sc++;next()};$("nb").onclick=sub;$("nm").onkeydown=e=>{if(e.key==="Enter")sub()};$("nm").focus()},2000)};next()}},
+{n:"Color Clash",r:"The word names a color but is printed in a different one. Tap the INK color, not the word. 10 rounds, 3 seconds each.",run(h,done){const C=[["RED","#e6194b"],["GREEN","#3cb44b"],["BLUE","#4363d8"],["YELLOW","#ffd814"]];let r=0,sc=0,tm;const next=()=>{if(r>=10)return done(sc*10);r++;const w=pick(C);let ink=pick(C);while(ink===w)ink=pick(C);
+ h.innerHTML=`<div>Round ${r}/10 · ${sc}</div><div style="font-size:3.4rem;font-weight:900;color:${ink[1]}">${w[0]}</div>${C.map(c=>`<button data-i="${c[0]}" style="width:90px;height:44px;margin:4px;border:0;border-radius:8px;background:${c[1]};color:#111;font-weight:700">${c[0]}</button>`).join("")}`;
+ h.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{clearTimeout(tm);if(b.dataset.i===ink[0])sc++;next()});clearTimeout(tm);tm=setTimeout(next,3000)};next()}},
+{n:"Number Rush",r:"Tap the numbers 1 to 9 in order as fast as you can. 5 seconds or less is perfect, 15 seconds is zero.",run(h,done){const N=[1,2,3,4,5,6,7,8,9].sort(()=>Math.random()-.5);let nx=1,t0=0;h.innerHTML=`<div id="nr">Find 1</div><div style="display:grid;grid-template-columns:repeat(3,80px);gap:8px;justify-content:center">${N.map(n=>`<button data-n="${n}" style="height:80px;font-size:1.8rem;font-weight:900;border:0;border-radius:12px;background:#ffd814;color:#111">${n}</button>`).join("")}</div>`;
+ h.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{if(!t0)t0=Date.now();if(+b.dataset.n!==nx)return;b.style.opacity=.2;nx++;$("nr").textContent=nx>9?"Done!":"Find "+nx;if(nx>9){const s=(Date.now()-t0)/1000;done(Math.max(0,Math.min(100,100-(s-5)*10)))}})}}
+];
+function tradeWar(k,gi){if(500>S.wallet)return toast("A trade war costs $500.");S.wallet-=500;all();
+ const o=document.createElement("div");o.style.cssText="position:fixed;inset:0;z-index:200;background:#120016;color:#fff;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;text-align:center;padding:20px;overflow:auto";document.body.appendChild(o);
+ const g=gi!==undefined?GAMES[gi]:pick(GAMES),foe=70+rnd(21);let ended=0;
+ const end=sc=>{if(ended)return;ended=1;sc=Math.max(0,Math.min(100,Math.round(sc)));const win=sc>foe,tie=sc===foe;
+  if(win){S.custMul=Math.min(3,S.custMul*1.3);S.cs[k].like=Math.max(5,S.cs[k].like-12);S.px[k]=r2(S.px[k]*.9);news("You won the trade war against "+CO[k].n+" and stole 30% of its customers!")}
+  else if(tie)news("The trade war against "+CO[k].n+" ended in a tie.");
+  else{S.custMul=Math.max(.3,S.custMul*.7);S.px[k]=r2(S.px[k]*1.08);news("You lost the trade war to "+CO[k].n+" and lost 30% of your customers.")}
+  o.innerHTML=`<h2>${win?"🏆 VICTORY":tie?"🤝 TIE":"💥 DEFEAT"}</h2><div style="font-size:1.3rem">You scored ${sc}%. ${esc(CO[k].n)} scored ${foe}%.</div><div>${win?"You steal 30% of their customers!":tie?"A tie. Nothing changes.":"You lose 30% of your customers."}</div><button class="go" style="width:160px">Continue</button>`;o.querySelector("button").onclick=()=>{o.remove();all()}};
+ o.innerHTML=`<h2>⚔️ TRADE WAR vs ${esc(CO[k].n)}</h2><h3>Game: ${g.n}</h3><p style="max-width:420px">${g.r}</p><p class="sm" style="color:#ccc;max-width:420px">${esc(CO[k].n)} will score 70% to 90%. Beat them to steal 30% of their customers. Match them exactly and it's a tie.</p><button class="go" id="twGo" style="width:160px">Start!</button>`;
+ $("twGo").onclick=()=>{const h=document.createElement("div");h.style.cssText="min-height:260px";o.innerHTML="";o.append(h);g.run(h,end)}}
 
 all();
 </script>
